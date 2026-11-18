@@ -759,12 +759,12 @@ class home(models.Model):
         with all its submenus visible in the navbar."""
         self.ensure_one()
         menu = self.env.ref(menu_xml_id)
-        base_url = self.env['ir.config_parameter'].sudo().get_param(
-            'web.base.url', default='').rstrip('/')
+        # Relative URL: stays on whatever host/scheme the user is browsing
+        # (domain, IP or reverse proxy), independent of web.base.url
         return {
             'type': 'ir.actions.act_url',
             'target': 'self',
-            'url': '%s/web#menu_id=%s' % (base_url, menu.id),
+            'url': '/web#menu_id=%s' % menu.id,
         }
 
     def action_open_hcm(self):
