@@ -3,10 +3,51 @@ from pathlib import Path
 import polib
 from psycopg2 import sql
 
+import lxml.etree as etree
+
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
 
+def inject_standard_buttons(self, res):
+    """Add the standard New / Exit buttons to master-data and transaction forms.
+
+    Applies to form views whose header follows the standard pattern (it
+    contains ``<field name="is_edit"/>``). "New" follows the user's create
+    permission (greyed out when not allowed, like Edit/Delete) and is skipped
+    for forms declared with create="false". "Exit" goes back to Home.
+    ``self`` is a recordset of the model so that ``_()`` uses its language.
+    """
+    form = res.get('views', {}).get('form')
+    if not form:
+        return
+    doc = etree.fromstring(form['arch'])
+    header = doc.find('header')
+    if header is None or header.find("field[@name='is_edit']") is None:
+        return
+    buttons = header.findall('button')
+    if not buttons or header.find("button[@name='action_exit']") is not None:
+        return
+
+    if doc.get('create', '').lower() not in ('false', '0'):
+        if header.find("field[@name='user_can_create']") is None:
+            header.insert(0, etree.Element('field', name='user_can_create', invisible='1'))
+            model_fields = res.setdefault('models', {}).setdefault(self._name, {})
+            model_fields.update(self.fields_get(
+                ['user_can_create'], attributes=self.env['ir.ui.view']._get_view_field_attributes()))
+        first = header.index(buttons[0])
+        header.insert(first, etree.Element(
+            'button', string=_('New'), **{'class': 'opacity-50 pe-none'},
+            invisible='not id or is_edit or user_can_create'))
+        header.insert(first, etree.Element(
+            'button', name='action_new', type='object', string=_('New'),
+            invisible='not id or is_edit or not user_can_create'))
+
+    last = header.index(header.findall('button')[-1])
+    header.insert(last + 1, etree.Element(
+        'button', name='action_exit', type='object', string=_('Exit'),
+        invisible='is_edit or not id'))
+    form['arch'] = etree.tostring(doc, encoding='unicode')
 
 
 
@@ -157,7 +198,9 @@ class NavigationMixin(models.AbstractModel):
     @api.model
     def get_views(self, views, options=None):
         res = super().get_views(views, options=options)
-        import lxml.etree as etree
+        # Before the access check below rewrites create="0" for users without
+        # create rights: New must still render (greyed out) for them.
+        inject_standard_buttons(self, res)
 
         # Pengecekan Admin
         if not self.env.user.has_group('base.group_system'):
@@ -421,6 +464,30 @@ class NavigationMixin(models.AbstractModel):
             'view_mode': 'form',
             'target': 'new',
             'context': {'default_user_id': self.user_id.id},
+        }
+
+    def action_new(self):
+        """Open an empty form of the same model (standard "New" button)."""
+        self.ensure_one()
+        view_id = self.env['ir.ui.view'].sudo().search([
+            ('model', '=', self._name),
+            ('type', '=', 'form')
+        ], limit=1).id
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self._translated_description(),
+            'res_model': self._name,
+            'view_mode': 'form',
+            'views': [(view_id, 'form')],
+            'target': 'current',
+        }
+
+    def action_exit(self):
+        """Leave the screen and go back to Home (standard "Exit" button)."""
+        return {
+            'type': 'ir.actions.act_url',
+            'target': 'self',
+            'url': '/web#menu_id=%s' % self.env.ref('general.menu_root').id,
         }
 
 
@@ -711,8 +778,8 @@ class home(models.Model):
 
         hcm_installed = 'hcm' in installed_modules
         sales_installed = 'sales' in installed_modules
-        # general module is always installed (we're running inside it)
-        configuration_visible = True
+        # The Config app is a separate, optional UI module
+        configuration_visible = 'config' in installed_modules
 
         # Admin sees cards for installed modules
         if user.has_group('base.group_system'):
@@ -749,7 +816,7 @@ class home(models.Model):
                 m.menu_id == 'sales' or m.parent_menu == 'sales'
                 for m in all_menus if m.id in auth_menu_ids
             )
-            record.show_configuration = any(
+            record.show_configuration = configuration_visible and any(
                 m.menu_id == 'master_data' or m.parent_menu == 'master_data'
                 for m in all_menus if m.id in auth_menu_ids
             )
@@ -774,7 +841,7 @@ class home(models.Model):
         return self._navigate_to_menu('sales.menu_sales_root')
 
     def action_open_configuration(self):
-        return self._navigate_to_menu('general.menu_master_menu')
+        return self._navigate_to_menu('config.menu_root')
 
 
 class custom_users(models.Model):

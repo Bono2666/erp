@@ -2301,15 +2301,15 @@
 
     <!-- Transaction -->
     <menuitem name="Transaction" id="sales.menu_transaction" parent="sales.menu_sales_root" sequence="1"/>
-    <menuitem name="Quotations" id="sales.quotation_menu" parent="sales.menu_transaction" action="sales.quotation_action" sequence="1"/>
-    <menuitem name="Sales Orders" id="sales.sales_order_menu" parent="sales.menu_transaction" action="sales.sales_order_action" sequence="2"/>
-    <menuitem name="Sales Approvals" id="sales.sales_approvals_menu" parent="sales.menu_transaction" action="sales.sales_approval_action" sequence="4"/>
+    <menuitem name="Quotations" id="sales.quotation_menu" parent="sales.menu_transaction" action="sales.quotation_action" sequence="3"/>
+    <menuitem name="Sales Orders" id="sales.sales_order_menu" parent="sales.menu_transaction" action="sales.sales_order_action" sequence="1"/>
+    <menuitem name="Sales Approvals" id="sales.sales_approvals_menu" parent="sales.menu_transaction" action="sales.sales_approval_action" sequence="5"/>
 
     <!-- Report -->
-    <menuitem name="Report" id="sales.menu_report" parent="sales.menu_sales_root" sequence="2"/>
+    <menuitem name="Report" id="sales.menu_report" parent="sales.menu_sales_root" sequence="3" action="sales.sales_splash_action"/>
 
     <!-- Master Data -->
-    <menuitem name="Master Data" id="sales.menu_master_data" parent="sales.menu_sales_root" sequence="3"/>
+    <menuitem name="Master Data" id="sales.menu_master_data" parent="sales.menu_sales_root" sequence="2"/>
     <menuitem name="Customers" id="sales.customer_customer_menu" parent="sales.menu_master_data" action="sales.customer_action" sequence="1"/>
     <menuitem name="Products" id="sales.product_product_menu" parent="sales.menu_master_data" action="sales.products_action" sequence="2"/>
 
@@ -2318,8 +2318,8 @@
     <menuitem name="Customers" id="sales.customer_menu" parent="sales.menu_setup" sequence="1"/>
     <menuitem name="Customer Categories" id="sales.cust_category" parent="sales.customer_menu" action="sales.cust_category_action" sequence="1"/>
     <menuitem name="Customer Sub Categories" id="sales.cust_sub_category" parent="sales.customer_menu" action="sales.cust_sub_category_action" sequence="2"/>
-    <menuitem name="Customer Types" id="sales.cust_type" parent="sales.customer_menu" action="sales.cust_type_action" sequence="3"/>
-    <menuitem name="Customer Areas" id="sales.cust_area" parent="sales.customer_menu" action="sales.cust_area_action" sequence="4"/>
+    <menuitem name="Customer Types" id="sales.cust_type" parent="sales.customer_menu" action="sales.cust_type_action" sequence="4"/>
+    <menuitem name="Customer Areas" id="sales.cust_area" parent="sales.customer_menu" action="sales.cust_area_action" sequence="3"/>
 
     <menuitem name="Invoicing" id="sales.invoicing_menu" parent="sales.menu_setup" sequence="2"/>
     <menuitem name="Payment Terms" id="sales.payment_terms_menu_act" parent="sales.invoicing_menu" action="sales.payment_terms_action" sequence="1"/>
@@ -2337,7 +2337,7 @@
     <menuitem name="Approval Matrix" id="sales.approval_matrix_menu_act" parent="sales.approval_matrix_menu" action="sales.approval_matrix_action" sequence="1"/>
 
     <!-- Help -->
-    <menuitem name="Help" id="sales.menu_help" parent="sales.menu_sales_root" sequence="5"/>
+    <menuitem name="Help" id="sales.menu_help" parent="sales.menu_sales_root" sequence="5" action="sales.sales_splash_action"/>
 
     <!-- ────────────────────────────
          SALES DELIVERY
@@ -2418,7 +2418,7 @@
       </field>
     </record>
 
-    <menuitem name="Delivery Orders" id="sales.delivery_orders_menu" parent="sales.menu_transaction" action="sales_delivery_action" sequence="3"/>
+    <menuitem name="Delivery Orders" id="sales.delivery_orders_menu" parent="sales.menu_transaction" action="sales_delivery_action" sequence="4"/>
 
     
 

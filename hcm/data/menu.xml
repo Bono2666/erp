@@ -53,7 +53,7 @@
     <record id="hcm_org_structure_menu" model="general.menu">
         <field name="menu_id">hcm_org_structure</field>
         <field name="menu_name">Organization Structure</field>
-        <field name="parent_menu">hcm_master_data</field>
+        <field name="parent_menu">hcm_setup</field>
         <field name="ui_menu_id" ref="hcm.menu_hcm_org_structure"/>
     </record>
 

@@ -16,7 +16,7 @@ nano .env          # ganti SEMUA password, sesuaikan ODOO_WORKERS dengan jumlah 
 
 ## 2a. Server baru (database kosong)
 
-Biarkan `ODOO_INIT_MODULES=general,hcm,sales,user_management` di `.env`.
+Biarkan `ODOO_INIT_MODULES=general,config,hcm,sales,user_management` di `.env`.
 Saat start pertama, database `erp` dibuat dan modul dipasang otomatis
 (bahasa Indonesia + Inggris aktif, Indonesia jadi bahasa admin).
 
@@ -43,7 +43,7 @@ docker compose exec -T db createdb -U odoo erp
 docker compose exec -T db psql -U odoo -d erp -q -v ON_ERROR_STOP=1 < erp.sql
 gunzip -c filestore.tgz | docker compose run --rm -T --no-deps --user root \
   --entrypoint sh odoo -c 'mkdir -p /var/lib/odoo/filestore && tar -xf - -C /var/lib/odoo/filestore && chown -R odoo:odoo /var/lib/odoo'
-docker compose run --rm --no-deps odoo odoo -u general,hcm,sales,user_management --stop-after-init --workers=0
+docker compose run --rm --no-deps odoo odoo -u general,config,hcm,sales,user_management --stop-after-init --workers=0
 docker compose up -d
 ```
 
@@ -55,7 +55,7 @@ karena itu image database dikunci ke `postgres:18`.
 ```bash
 git pull
 docker compose build odoo
-docker compose run --rm --no-deps odoo odoo -u general,hcm,sales,user_management --stop-after-init --workers=0
+docker compose run --rm --no-deps odoo odoo -u general,config,hcm,sales,user_management --stop-after-init --workers=0
 docker compose up -d
 ```
 
@@ -77,3 +77,11 @@ Simpan hasil backup di luar VPS (object storage / server lain).
 | `ODOO_INIT_MODULES` | kosong | Modul yang dipasang bila database belum ada |
 | `ODOO_LOAD_LANGUAGE` | `id_ID,en_US` | Bahasa saat database baru dibuat |
 | `ODOO_HTTP_PORT` / `ODOO_GEVENT_PORT` | 8017 / 8072 | Port di host (127.0.0.1) |
+
+## Modul Config (opsional)
+
+`config` hanya berisi tampilan menu Config (master data wilayah, perusahaan, dan
+menu Users dari `user_management`). Semua data dan model ada di `general`, jadi
+modul ini bisa dicopot lewat Apps tanpa mengganggu HCM, Sales, atau otorisasi.
+Mencopot `config` ikut mencopot `user_management` (tampilan menu Users), tapi data
+user dan otorisasinya tetap ada.

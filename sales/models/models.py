@@ -3,6 +3,7 @@ import base64
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
+from odoo.addons.general.models.models import inject_standard_buttons
 
 import lxml.etree as etree
 
@@ -45,6 +46,9 @@ class NavigationMixin(models.AbstractModel):
     @api.model
     def get_views(self, views, options=None):
         res = super().get_views(views, options=options)
+        # Before the access check rewrites create="0": New must still render
+        # (greyed out) for users without create rights.
+        inject_standard_buttons(self, res)
 
         # Pengecekan Admin
         if not self.env.user.has_group('base.group_system'):
@@ -73,6 +77,30 @@ class NavigationMixin(models.AbstractModel):
                     doc, encoding='unicode')
 
         return res
+
+    def action_new(self):
+        """Open an empty form of the same model (standard "New" button)."""
+        self.ensure_one()
+        view_id = self.env['ir.ui.view'].sudo().search([
+            ('model', '=', self._name),
+            ('type', '=', 'form')
+        ], limit=1).id
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self._translated_description(),
+            'res_model': self._name,
+            'view_mode': 'form',
+            'views': [(view_id, 'form')],
+            'target': 'current',
+        }
+
+    def action_exit(self):
+        """Leave the screen and go back to Home (standard "Exit" button)."""
+        return {
+            'type': 'ir.actions.act_url',
+            'target': 'self',
+            'url': '/web#menu_id=%s' % self.env.ref('general.menu_root').id,
+        }
 
     def action_discard_edit(self):
         self.ensure_one()
