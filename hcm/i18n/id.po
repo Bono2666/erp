@@ -673,7 +673,7 @@ msgstr "Organisasi"
 #: model:ir.ui.menu,name:hcm.menu_hcm_org_structure
 #, python-format
 msgid "Organization Structure"
-msgstr "Struktur organisasi"
+msgstr "Struktur Organisasi"
 
 #. module: hcm
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee_training__organizer
