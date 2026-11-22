@@ -33,7 +33,7 @@ msgstr "Apakah Anda yakin ingin menghapus data ini secara permanen?"
 #. module: user_management
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
 msgid "Back"
-msgstr "Kembali"
+msgstr "Back"
 
 #. module: user_management
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
@@ -44,7 +44,7 @@ msgstr "Tagihan"
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
 #: model_terms:ir.ui.view,arch_db:user_management.view_general_password_form
 msgid "Cancel"
-msgstr "Batal"
+msgstr "Cancel"
 
 #. module: user_management
 #: model:ir.actions.act_window,name:user_management.action_open_change_password
@@ -71,12 +71,12 @@ msgstr "Buat pengguna pertama Anda"
 #. module: user_management
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
 msgid "Delete"
-msgstr "Hapus"
+msgstr "Delete"
 
 #. module: user_management
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
 msgid "Edit"
-msgstr "Ubah"
+msgstr "Edit"
 
 #. module: user_management
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
@@ -107,7 +107,7 @@ msgstr "Terima"
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
 #: model_terms:ir.ui.view,arch_db:user_management.view_general_password_form
 msgid "Save"
-msgstr "Simpan"
+msgstr "Save"
 
 #. module: user_management
 #: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form

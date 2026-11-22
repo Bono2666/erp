@@ -421,7 +421,7 @@ msgstr "Detail Log Persetujuan"
 #: model:ir.ui.menu,name:sales.approval_matrix_menu_act
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 msgid "Approval Matrix"
-msgstr "Matriks Persetujuan"
+msgstr "Approval Matrix"
 
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
@@ -442,7 +442,7 @@ msgstr "Status Persetujuan"
 #: model:general.menu,menu_name:sales.sales_approval_menu
 #: model:ir.ui.menu,name:sales.approval_matrix_menu
 msgid "Approvals"
-msgstr "Persetujuan"
+msgstr "Approval"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_approval_log__approve
@@ -562,7 +562,7 @@ msgstr "BOM / Komponen"
 #: model_terms:ir.ui.view,arch_db:sales.sales_payment_form_view
 #: model_terms:ir.ui.view,arch_db:sales.taxes_view_form
 msgid "Back"
-msgstr "Kembali"
+msgstr "Back"
 
 #. module: sales
 #: model:ir.model.fields.selection,name:sales.selection__sales_payment__payment_method__bank_transfer
@@ -672,7 +672,7 @@ msgstr "Dapat Dijual"
 #: model_terms:ir.ui.view,arch_db:sales.view_sales_return_wizard_form
 #: model_terms:ir.ui.view,arch_db:sales.view_sales_revise_wizard_form
 msgid "Cancel"
-msgstr "Batal"
+msgstr "Cancel"
 
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.sales_invoice_form_view
@@ -1127,7 +1127,7 @@ msgstr "Area Customer"
 #: model:ir.model,name:sales.model_sales_cust_area
 #: model:ir.ui.menu,name:sales.cust_area
 msgid "Customer Areas"
-msgstr "Area Customer"
+msgstr "Customer Area"
 
 #. module: sales
 #: model:general.menu,menu_name:sales.cust_category_menu
@@ -1136,7 +1136,7 @@ msgstr "Area Customer"
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_category_ids
 #: model:ir.ui.menu,name:sales.cust_category
 msgid "Customer Categories"
-msgstr "Kategori Customer"
+msgstr "Customer Category"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_sub_category__category_ref
@@ -1173,7 +1173,7 @@ msgstr "Prioritas Customer"
 #: model:ir.model,name:sales.model_sales_cust_sub_category
 #: model:ir.ui.menu,name:sales.cust_sub_category
 msgid "Customer Sub Categories"
-msgstr "Sub Kategori Customer"
+msgstr "Customer Sub Category"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_customer__cust_sub_category
@@ -1197,7 +1197,7 @@ msgstr "Tipe Customer"
 #: model:ir.model,name:sales.model_sales_cust_type
 #: model:ir.ui.menu,name:sales.cust_type
 msgid "Customer Types"
-msgstr "Tipe Customer"
+msgstr "Customer Type"
 
 #. module: sales
 #: model:general.menu,menu_name:sales.customers_menu
@@ -1249,7 +1249,7 @@ msgstr "Default untuk Tanggal Dasar"
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
 #: model_terms:ir.ui.view,arch_db:sales.taxes_view_form
 msgid "Delete"
-msgstr "Hapus"
+msgstr "Delete"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_delivery_line__quantity
@@ -1294,7 +1294,7 @@ msgstr "Pesanan Pengiriman"
 #: model:ir.actions.act_window,name:sales.sales_delivery_action
 #: model:ir.ui.menu,name:sales.delivery_orders_menu
 msgid "Delivery Orders"
-msgstr "Pesanan Pengiriman"
+msgstr "Delivery Order"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_delivery_line__description
@@ -1534,7 +1534,7 @@ msgstr "Pratinjau Diskon Pembayaran Awal"
 #: model_terms:ir.ui.view,arch_db:sales.taxes_view_form
 #: model_terms:ir.ui.view,arch_db:sales.terms_and_conditions_view_form
 msgid "Edit"
-msgstr "Ubah"
+msgstr "Edit"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_customer__email
@@ -1660,7 +1660,7 @@ msgstr "Memiliki Pesan"
 #: model:general.menu,menu_name:sales.sales_help_menu
 #: model:ir.ui.menu,name:sales.menu_help
 msgid "Help"
-msgstr "Bantuan"
+msgstr "Help"
 
 #. module: sales
 #: model:ir.actions.client,name:sales.sales_splash_action
@@ -1834,7 +1834,7 @@ msgstr "Faktur"
 #: model:general.menu,menu_name:sales.invoicings_menu
 #: model:ir.ui.menu,name:sales.invoicing_menu
 msgid "Invoicing"
-msgstr "Penagihan"
+msgstr "Invoicing"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__invoice_status
@@ -2013,7 +2013,7 @@ msgstr "Manual"
 #: model:general.menu,menu_name:sales.sales_master_data_menu
 #: model:ir.ui.menu,name:sales.menu_master_data
 msgid "Master Data"
-msgstr "Data Master"
+msgstr "Master Data"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_register_payment_wizard__memo
@@ -2404,7 +2404,7 @@ msgstr "Status Pembayaran"
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
 msgid "Payment Terms"
-msgstr "Syarat Pembayaran"
+msgstr "Payment Terms"
 
 #. module: sales
 #: model:ir.model,name:sales.model_sales_payment_terms_detail
@@ -2616,7 +2616,7 @@ msgstr "ID Kondisi Harga harus unik! Kondisi dengan ID ini sudah ada."
 #: model:ir.model,name:sales.model_sales_price_condition
 #: model:ir.ui.menu,name:sales.price_condition_menu
 msgid "Price Conditions"
-msgstr "Kondisi Harga"
+msgstr "Price Condition"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__price_name
@@ -2660,7 +2660,7 @@ msgstr "Produk"
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__product_category_ids
 #: model:ir.ui.menu,name:sales.product_category_menu_act
 msgid "Product Categories"
-msgstr "Kategori Produk"
+msgstr "Product Category"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_category
@@ -2717,7 +2717,7 @@ msgstr "ID Tipe Produk"
 #: model:ir.model,name:sales.model_sales_product_type
 #: model:ir.ui.menu,name:sales.product_type_menu_act
 msgid "Product Types"
-msgstr "Tipe Produk"
+msgstr "Product Type"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_unit
@@ -2739,7 +2739,7 @@ msgstr "Satuan Produk"
 #: model:ir.ui.menu,name:sales.product_product_menu
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Products"
-msgstr "Produk"
+msgstr "Product"
 
 #. module: sales
 #: model:ir.model.fields.selection,name:sales.selection__sales_sales_approval_matrix__approved_as__proposer
@@ -2804,7 +2804,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:sales.quotation_action
 #: model:ir.ui.menu,name:sales.quotation_menu
 msgid "Quotations"
-msgstr "Penawaran"
+msgstr "Quotation Order"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_credit_note_wizard__reason
@@ -2888,7 +2888,7 @@ msgstr "Rilis"
 #: model:general.menu,menu_name:sales.sales_report_menu
 #: model:ir.ui.menu,name:sales.menu_report
 msgid "Report"
-msgstr "Laporan"
+msgstr "Report"
 
 #. module: sales
 #: model:mail.activity.type,name:sales.mail_act_sales_approval
@@ -3009,7 +3009,7 @@ msgstr "Matriks Persetujuan Penjualan"
 #: model:general.menu,menu_name:sales.approvals_sales_menu
 #: model:ir.ui.menu,name:sales.sales_approvals_menu
 msgid "Sales Approvals"
-msgstr "Persetujuan Penjualan"
+msgstr "Sales Approval"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__sales_code
@@ -3089,7 +3089,7 @@ msgstr ""
 #: model:ir.model,name:sales.model_sales_sales_order
 #: model:ir.ui.menu,name:sales.sales_order_menu
 msgid "Sales Orders"
-msgstr "Pesanan Penjualan"
+msgstr "Sales Order"
 
 #. module: sales
 #: model:ir.model,name:sales.model_sales_payment
@@ -3147,7 +3147,7 @@ msgstr "Tenaga Penjual"
 #: model_terms:ir.ui.view,arch_db:sales.taxes_view_form
 #: model_terms:ir.ui.view,arch_db:sales.terms_and_conditions_view_form
 msgid "Save"
-msgstr "Simpan"
+msgstr "Save"
 
 #. module: sales
 #: model:ir.model.fields.selection,name:sales.selection__sales_invoice_line__display_type__line_section
@@ -3225,7 +3225,7 @@ msgstr "Urutan"
 #: model:general.menu,menu_name:sales.sales_setup_menu
 #: model:ir.ui.menu,name:sales.menu_setup
 msgid "Setup"
-msgstr "Pengaturan"
+msgstr "Setup"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_ship_to__ship_id
@@ -3412,7 +3412,7 @@ msgstr "Persentase Pajak (%)"
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order_line__taxes
 #: model:ir.ui.menu,name:sales.taxes_menu_act
 msgid "Taxes"
-msgstr "Pajak"
+msgstr "Tax"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_customer__telephone
@@ -3426,7 +3426,7 @@ msgstr "Telepon"
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__note
 #: model:ir.ui.menu,name:sales.terms_and_conditions_menu_act
 msgid "Terms and Conditions"
-msgstr "Syarat dan Ketentuan"
+msgstr "Terms and Conditions"
 
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
@@ -3546,7 +3546,7 @@ msgstr "Total kuantitas yang dipesan pada Pesanan Penjualan terbuka (tidak dibat
 #: model:general.menu,menu_name:sales.sales_transaction_menu
 #: model:ir.ui.menu,name:sales.menu_transaction
 msgid "Transaction"
-msgstr "Transaksi"
+msgstr "Transaction"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_type__type_id
@@ -3592,7 +3592,7 @@ msgstr "Satuan Ukur"
 #: model:ir.actions.act_window,name:sales.product_unit_action
 #: model:ir.ui.menu,name:sales.product_unit_menu_act
 msgid "Units of Measure"
-msgstr "Satuan Ukur"
+msgstr "Unit of Measure"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_invoice__amount_untaxed

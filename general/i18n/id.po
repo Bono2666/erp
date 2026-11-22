@@ -59,7 +59,7 @@ msgstr "Avatar 128"
 #: model_terms:ir.ui.view,arch_db:general.state_view_form
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Back"
-msgstr "Kembali"
+msgstr "Back"
 
 #. module: general
 #: model:ir.model.fields,field_description:general.field_general_auth__can_billing
@@ -121,7 +121,7 @@ msgstr "Dapat Mengubah"
 #: model_terms:ir.ui.view,arch_db:general.view_general_preferences_form
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Cancel"
-msgstr "Batal"
+msgstr "Cancel"
 
 #. module: general
 #. odoo-python
@@ -342,7 +342,7 @@ msgstr "Dibuat pada"
 #: model_terms:ir.ui.view,arch_db:general.state_view_form
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Delete"
-msgstr "Hapus"
+msgstr "Delete"
 
 #. module: general
 #: model:ir.model,name:general.model_general_department
@@ -455,7 +455,7 @@ msgstr "Divisi"
 #: model_terms:ir.ui.view,arch_db:general.state_view_form
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Edit"
-msgstr "Ubah"
+msgstr "Edit"
 
 #. module: general
 #: model_terms:ir.ui.view,arch_db:general.view_general_preferences_form
@@ -473,7 +473,7 @@ msgstr "Email/Login"
 #: code:addons/general/models/models.py:0
 #, python-format
 msgid "Exit"
-msgstr "Keluar"
+msgstr "Exit"
 
 #. module: general
 #: model_terms:ir.ui.view,arch_db:general.home_view_form
@@ -483,7 +483,7 @@ msgstr "HCM"
 #. module: general
 #: model:general.menu,menu_name:general.general_help_menu
 msgid "Help"
-msgstr "Bantuan"
+msgstr "Help"
 
 #. module: general
 #: model:ir.model.fields,field_description:general.field_res_users__hide_menu_ids
@@ -668,7 +668,7 @@ msgstr "Logo"
 #. module: general
 #: model:general.menu,menu_name:general.general_master_data_menu
 msgid "Master Data"
-msgstr "Data Master"
+msgstr "Master Data"
 
 #. module: general
 #: model:ir.model,name:general.model_general_menu
@@ -727,7 +727,7 @@ msgstr "Nama"
 #: code:addons/general/models/models.py:0
 #, python-format
 msgid "New"
-msgstr "Baru"
+msgstr "New"
 
 #. module: general
 #: model:ir.model.fields,field_description:general.field_general_password__new_password
@@ -843,7 +843,7 @@ msgstr "Pengguna Terkait"
 #. module: general
 #: model:general.menu,menu_name:general.general_report_menu
 msgid "Report"
-msgstr "Laporan"
+msgstr "Report"
 
 #. module: general
 #: model:ir.model.fields,field_description:general.field_ir_ui_menu__restrict_user_ids
@@ -869,7 +869,7 @@ msgstr "Sales"
 #: model_terms:ir.ui.view,arch_db:general.view_general_preferences_form
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Save"
-msgstr "Simpan"
+msgstr "Save"
 
 #. module: general
 #: model_terms:ir.ui.view,arch_db:general.view_general_password_preferences_step_form
@@ -884,7 +884,7 @@ msgstr "Pilih item menu yang perlu disembunyikan untuk pengguna ini."
 #. module: general
 #: model:general.menu,menu_name:general.general_setup_menu
 msgid "Setup"
-msgstr "Pengaturan"
+msgstr "Setup"
 
 #. module: general
 #: model:ir.model.fields,field_description:general.field_general_home__show_configuration
@@ -945,7 +945,7 @@ msgstr "Pengguna ini sudah memiliki pengaturan akses untuk menu yang dipilih."
 #. module: general
 #: model:general.menu,menu_name:general.general_transaction_menu
 msgid "Transaction"
-msgstr "Transaksi"
+msgstr "Transaction"
 
 #. module: general
 #: model:ir.model.fields,field_description:general.field_general_menu__ui_menu_id

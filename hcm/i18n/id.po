@@ -72,7 +72,7 @@ msgstr "BPJS Ketenagakerjaan"
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Back"
-msgstr "Kembali"
+msgstr "Back"
 
 #. module: hcm
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
@@ -103,7 +103,7 @@ msgstr "Buddha"
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Cancel"
-msgstr "Batal"
+msgstr "Cancel"
 
 #. module: hcm
 #: model:ir.model.fields.selection,name:hcm.selection__hcm_employee__religion__catholic
@@ -210,7 +210,7 @@ msgstr "Tanggal Lahir"
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Delete"
-msgstr "Hapus"
+msgstr "Delete"
 
 #. module: hcm
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee__department_id
@@ -280,7 +280,7 @@ msgstr "Durasi (Hari)"
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Edit"
-msgstr "Ubah"
+msgstr "Edit"
 
 #. module: hcm
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
@@ -451,7 +451,7 @@ msgstr "Tinggi Badan"
 #: model:general.menu,menu_name:hcm.hcm_help_menu
 #: model:ir.ui.menu,name:hcm.menu_hcm_help
 msgid "Help"
-msgstr "Bantuan"
+msgstr "Help"
 
 #. module: hcm
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
@@ -612,7 +612,7 @@ msgstr "Menikah"
 #: model:general.menu,menu_name:hcm.hcm_master_data_menu
 #: model:ir.ui.menu,name:hcm.menu_hcm_master_data
 msgid "Master Data"
-msgstr "Data Master"
+msgstr "Master Data"
 
 #. module: hcm
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee__model_description
@@ -673,7 +673,7 @@ msgstr "Organisasi"
 #: model:ir.ui.menu,name:hcm.menu_hcm_org_structure
 #, python-format
 msgid "Organization Structure"
-msgstr "Struktur Organisasi"
+msgstr "Struktur organisasi"
 
 #. module: hcm
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee_training__organizer
@@ -743,7 +743,7 @@ msgstr "Nama Posisi"
 #: model:ir.actions.act_window,name:hcm.position_action
 #: model:ir.ui.menu,name:hcm.menu_hcm_position
 msgid "Positions"
-msgstr "Posisi"
+msgstr "Jabatan"
 
 #. module: hcm
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee__postal_code
@@ -774,7 +774,7 @@ msgstr "Agama"
 #: model:general.menu,menu_name:hcm.hcm_report_menu
 #: model:ir.ui.menu,name:hcm.menu_hcm_report
 msgid "Report"
-msgstr "Laporan"
+msgstr "Report"
 
 #. module: hcm
 #: model:ir.model.fields,help:hcm.field_hcm_employee__attachment_ids
@@ -826,7 +826,7 @@ msgstr "SMP"
 #: model_terms:ir.ui.view,arch_db:hcm.employee_view_form
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Save"
-msgstr "Simpan"
+msgstr "Save"
 
 #. module: hcm
 #. odoo-javascript
@@ -839,7 +839,7 @@ msgstr "Gulir untuk zoom | Seret untuk menggeser | Klik untuk buka/tutup"
 #: model:general.menu,menu_name:hcm.hcm_setup_menu
 #: model:ir.ui.menu,name:hcm.menu_hcm_setup
 msgid "Setup"
-msgstr "Pengaturan"
+msgstr "Setup"
 
 #. module: hcm
 #: model:ir.model.fields.selection,name:hcm.selection__hcm_employee_family__relation__sibling
@@ -922,7 +922,7 @@ msgstr "Pelatihan"
 #: model:general.menu,menu_name:hcm.hcm_transaction_menu
 #: model:ir.ui.menu,name:hcm.menu_hcm_transaction
 msgid "Transaction"
-msgstr "Transaksi"
+msgstr "Transaction"
 
 #. module: hcm
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee__user_can_create

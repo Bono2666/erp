@@ -53,7 +53,7 @@ msgstr "Divisi"
 #. module: config
 #: model:ir.ui.menu,name:config.menu_help
 msgid "Help"
-msgstr "Bantuan"
+msgstr "Help"
 
 #. module: config
 #: model:ir.ui.menu,name:config.menu_level_grade
@@ -68,7 +68,7 @@ msgstr "Lokasi"
 #. module: config
 #: model:ir.ui.menu,name:config.menu_master_data
 msgid "Master Data"
-msgstr "Data Master"
+msgstr "Master Data"
 
 #. module: config
 #: model:ir.ui.menu,name:config.menu_others
@@ -78,12 +78,12 @@ msgstr "Lainnya"
 #. module: config
 #: model:ir.ui.menu,name:config.menu_report
 msgid "Report"
-msgstr "Laporan"
+msgstr "Report"
 
 #. module: config
 #: model:ir.ui.menu,name:config.menu_setup
 msgid "Setup"
-msgstr "Pengaturan"
+msgstr "Setup"
 
 #. module: config
 #: model:ir.ui.menu,name:config.menu_state
@@ -93,7 +93,7 @@ msgstr "Provinsi"
 #. module: config
 #: model:ir.ui.menu,name:config.menu_transaction
 msgid "Transaction"
-msgstr "Transaksi"
+msgstr "Transaction"
 
 #. module: config
 #: model:ir.ui.menu,name:config.menu_village
