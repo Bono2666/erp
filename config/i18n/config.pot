@@ -16,38 +16,8 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: config
-#: model:ir.ui.menu,name:config.menu_city
-msgid "Cities"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_company
-msgid "Companies"
-msgstr ""
-
-#. module: config
 #: model:ir.ui.menu,name:config.menu_root
 msgid "Config"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_country
-msgid "Countries"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_department
-msgid "Departments"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_district
-msgid "Districts"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_division
-msgid "Divisions"
 msgstr ""
 
 #. module: config
@@ -56,23 +26,8 @@ msgid "Help"
 msgstr ""
 
 #. module: config
-#: model:ir.ui.menu,name:config.menu_level_grade
-msgid "Levels / Grades"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_location
-msgid "Locations"
-msgstr ""
-
-#. module: config
 #: model:ir.ui.menu,name:config.menu_master_data
 msgid "Master Data"
-msgstr ""
-
-#. module: config
-#: model:ir.ui.menu,name:config.menu_others
-msgid "Others"
 msgstr ""
 
 #. module: config
@@ -86,16 +41,61 @@ msgid "Setup"
 msgstr ""
 
 #. module: config
-#: model:ir.ui.menu,name:config.menu_state
-msgid "States"
-msgstr ""
-
-#. module: config
 #: model:ir.ui.menu,name:config.menu_transaction
 msgid "Transaction"
 msgstr ""
 
 #. module: config
+#: model:ir.ui.menu,name:config.menu_company
+msgid "Company"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_department
+msgid "Departemen"
+msgstr ""
+
+#. module: config
 #: model:ir.ui.menu,name:config.menu_village
-msgid "Villages"
+msgid "Desa/Kelurahan"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_division
+msgid "Divisi"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_district
+msgid "Kecamatan"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_city
+msgid "Kota"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_others
+msgid "Lainnya"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_location
+msgid "Lokasi"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_country
+msgid "Negara"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_state
+msgid "Provinsi"
+msgstr ""
+
+#. module: config
+#: model:ir.ui.menu,name:config.menu_level_grade
+msgid "Tingkat / Golongan"
 msgstr ""

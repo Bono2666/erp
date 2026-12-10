@@ -22,25 +22,25 @@
 
             <record id="sales_quotation_menu" model="general.menu">
                 <field name="menu_id">quotation</field>
-                <field name="menu_name">Quotations</field>
+                <field name="menu_name">Quotation Order</field>
                 <field name="parent_menu">sales_transaction</field>
                 <field name="ui_menu_id" ref="sales.quotation_menu"/>
             </record>
             <record id="sales_orders_menu" model="general.menu">
                 <field name="menu_id">sales_order</field>
-                <field name="menu_name">Sales Orders</field>
+                <field name="menu_name">Sales Order</field>
                 <field name="parent_menu">sales_transaction</field>
                 <field name="ui_menu_id" ref="sales.sales_order_menu"/>
             </record>
             <record id="delivery_menu" model="general.menu">
                 <field name="menu_id">delivery</field>
-                <field name="menu_name">Delivery Orders</field>
+                <field name="menu_name">Delivery Order</field>
                 <field name="parent_menu">sales_transaction</field>
                 <field name="ui_menu_id" ref="sales.delivery_orders_menu"/>
             </record>
             <record id="approvals_sales_menu" model="general.menu">
                 <field name="menu_id">approvals_sales</field>
-                <field name="menu_name">Sales Approvals</field>
+                <field name="menu_name">Sales Approval</field>
                 <field name="parent_menu">sales_transaction</field>
                 <field name="ui_menu_id" ref="sales.sales_approvals_menu"/>
             </record>
@@ -65,13 +65,13 @@
 
             <record id="customers_menu" model="general.menu">
                 <field name="menu_id">customers</field>
-                <field name="menu_name">Customers</field>
+                <field name="menu_name">Customer</field>
                 <field name="parent_menu">sales_master_data</field>
                 <field name="ui_menu_id" ref="sales.customer_customer_menu"/>
             </record>
             <record id="products_menu" model="general.menu">
                 <field name="menu_id">products</field>
-                <field name="menu_name">Products</field>
+                <field name="menu_name">Product</field>
                 <field name="parent_menu">sales_master_data</field>
                 <field name="ui_menu_id" ref="sales.product_product_menu"/>
             </record>
@@ -88,26 +88,26 @@
             <!-- Setup > Customer -->
             <record id="customers_setup_menu" model="general.menu">
                 <field name="menu_id">customer</field>
-                <field name="menu_name">Customers</field>
+                <field name="menu_name">Customer</field>
                 <field name="parent_menu">sales_setup</field>
                 <field name="is_parent">True</field>
                 <field name="ui_menu_id" ref="sales.customer_menu"/>
             </record>
             <record id="cust_category_menu" model="general.menu">
                 <field name="menu_id">cust_category</field>
-                <field name="menu_name">Customer Categories</field>
+                <field name="menu_name">Customer Category</field>
                 <field name="parent_menu">customer</field>
                 <field name="ui_menu_id" ref="sales.cust_category"/>
             </record>
             <record id="cust_type_menu" model="general.menu">
                 <field name="menu_id">cust_type</field>
-                <field name="menu_name">Customer Types</field>
+                <field name="menu_name">Customer Type</field>
                 <field name="parent_menu">customer</field>
                 <field name="ui_menu_id" ref="sales.cust_type"/>
             </record>
             <record id="cust_area_menu" model="general.menu">
                 <field name="menu_id">cust_area</field>
-                <field name="menu_name">Customer Areas</field>
+                <field name="menu_name">Customer Area</field>
                 <field name="parent_menu">customer</field>
                 <field name="ui_menu_id" ref="sales.cust_area"/>
             </record>
@@ -136,26 +136,26 @@
             <!-- Setup > Product -->
             <record id="product_parent_menu" model="general.menu">
                 <field name="menu_id">product</field>
-                <field name="menu_name">Products</field>
+                <field name="menu_name">Product</field>
                 <field name="parent_menu">sales_setup</field>
                 <field name="is_parent">True</field>
                 <field name="ui_menu_id" ref="sales.product_menu"/>
             </record>
             <record id="product_type_menu" model="general.menu">
                 <field name="menu_id">product_type</field>
-                <field name="menu_name">Product Types</field>
+                <field name="menu_name">Product Type</field>
                 <field name="parent_menu">product</field>
                 <field name="ui_menu_id" ref="sales.product_type_menu_act"/>
             </record>
             <record id="product_category_menu" model="general.menu">
                 <field name="menu_id">product_category</field>
-                <field name="menu_name">Product Categories</field>
+                <field name="menu_name">Product Category</field>
                 <field name="parent_menu">product</field>
                 <field name="ui_menu_id" ref="sales.product_category_menu_act"/>
             </record>
             <record id="product_unit_menu" model="general.menu">
                 <field name="menu_id">product_unit</field>
-                <field name="menu_name">Units of Measure</field>
+                <field name="menu_name">Unit of Measure</field>
                 <field name="parent_menu">product</field>
                 <field name="ui_menu_id" ref="sales.product_unit_menu_act"/>
             </record>
@@ -163,7 +163,7 @@
             <!-- Setup > Taxes -->
             <record id="taxes_menu" model="general.menu">
                 <field name="menu_id">taxes</field>
-                <field name="menu_name">Taxes</field>
+                <field name="menu_name">Tax</field>
                 <field name="parent_menu">sales_setup</field>
                 <field name="ui_menu_id" ref="sales.taxes_menu_act"/>
             </record>
@@ -171,7 +171,7 @@
             <!-- Setup > Price Conditions -->
             <record id="price_conditions_menu" model="general.menu">
                 <field name="menu_id">price_condition</field>
-                <field name="menu_name">Price Conditions</field>
+                <field name="menu_name">Price Condition</field>
                 <field name="parent_menu">sales_setup</field>
                 <field name="ui_menu_id" ref="sales.price_condition_menu"/>
             </record>
@@ -179,7 +179,7 @@
             <!-- Setup > Approval -->
             <record id="sales_approval_menu" model="general.menu">
                 <field name="menu_id">sales_approval</field>
-                <field name="menu_name">Approvals</field>
+                <field name="menu_name">Approval</field>
                 <field name="parent_menu">sales_setup</field>
                 <field name="is_parent">True</field>
                 <field name="ui_menu_id" ref="sales.approval_matrix_menu"/>

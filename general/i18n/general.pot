@@ -140,12 +140,6 @@ msgid "Change Password Preferences"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.city_menu
-#: model:ir.actions.act_window,name:general.city_action
-msgid "Cities"
-msgstr ""
-
-#. module: general
 #: model:ir.model,name:general.model_general_city
 #: model:ir.model.fields,field_description:general.field_general_district__city_ref
 #: model_terms:ir.ui.view,arch_db:general.city_view_form
@@ -167,10 +161,6 @@ msgstr ""
 #. module: general
 #: model:general.menu,menu_name:general.company_menu
 #: model:ir.actions.act_window,name:general.company_action
-msgid "Companies"
-msgstr ""
-
-#. module: general
 #: model:ir.model,name:general.model_general_company
 #: model_terms:ir.ui.view,arch_db:general.company_view_form
 msgid "Company"
@@ -203,12 +193,6 @@ msgstr ""
 #. module: general
 #: model:ir.model.fields,field_description:general.field_general_password__confirm_password
 msgid "Confirmation Password"
-msgstr ""
-
-#. module: general
-#: model:general.menu,menu_name:general.country_menu
-#: model:ir.actions.act_window,name:general.country_action
-msgid "Countries"
 msgstr ""
 
 #. module: general
@@ -364,8 +348,6 @@ msgid "Department Name"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.department_menu
-#: model:ir.actions.act_window,name:general.department_action
 #: model:ir.model.fields,field_description:general.field_general_division__department_ids
 msgid "Departments"
 msgstr ""
@@ -412,12 +394,6 @@ msgid "District Name"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.district_menu
-#: model:ir.actions.act_window,name:general.district_action
-msgid "Districts"
-msgstr ""
-
-#. module: general
 #: model:ir.model,name:general.model_general_division
 #: model:ir.model.fields,field_description:general.field_general_department__division_id
 #: model_terms:ir.ui.view,arch_db:general.division_view_form
@@ -434,12 +410,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:general.field_general_division__division_name
 #: model_terms:ir.ui.view,arch_db:general.division_view_form
 msgid "Division Name"
-msgstr ""
-
-#. module: general
-#: model:general.menu,menu_name:general.division_menu
-#: model:ir.actions.act_window,name:general.division_action
-msgid "Divisions"
 msgstr ""
 
 #. module: general
@@ -629,12 +599,6 @@ msgid "Level / Grade Name"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.level_grade_menu
-#: model:ir.actions.act_window,name:general.level_grade_action
-msgid "Levels / Grades"
-msgstr ""
-
-#. module: general
 #: model:ir.model,name:general.model_general_location
 #: model_terms:ir.ui.view,arch_db:general.location_view_form
 msgid "Location"
@@ -650,12 +614,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:general.field_general_location__location_name
 #: model_terms:ir.ui.view,arch_db:general.location_view_form
 msgid "Location Name"
-msgstr ""
-
-#. module: general
-#: model:general.menu,menu_name:general.location_menu
-#: model:ir.actions.act_window,name:general.location_action
-msgid "Locations"
 msgstr ""
 
 #. module: general
@@ -759,11 +717,6 @@ msgid "Old Password"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.others_menu
-msgid "Others"
-msgstr ""
-
-#. module: general
 #: model:ir.model.fields,field_description:general.field_general_menu__parent_menu
 msgid "Parent Menu"
 msgstr ""
@@ -801,6 +754,7 @@ msgid "Please verify your old password first."
 msgstr ""
 
 #. module: general
+#: model:ir.actions.act_window,name:general.position_action
 #: model:ir.model,name:general.model_general_position
 #: model_terms:ir.ui.view,arch_db:general.position_view_form
 msgid "Position"
@@ -819,7 +773,6 @@ msgid "Position Name"
 msgstr ""
 
 #. module: general
-#: model:ir.actions.act_window,name:general.position_action
 #: model:ir.model.fields,field_description:general.field_general_department__position_ids
 msgid "Positions"
 msgstr ""
@@ -921,12 +874,6 @@ msgid "State Name"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.state_menu
-#: model:ir.actions.act_window,name:general.state_action
-msgid "States"
-msgstr ""
-
-#. module: general
 #. odoo-python
 #: code:addons/general/models/models.py:0
 #: code:addons/general/models/models.py:0
@@ -958,6 +905,7 @@ msgid "Used to log into the system"
 msgstr ""
 
 #. module: general
+#: model:general.menu,menu_name:general.users_menu
 #: model:ir.model,name:general.model_general_custom_users
 #: model:ir.model,name:general.model_res_users
 #: model:ir.model.fields,field_description:general.field_general_auth__custom_user_id
@@ -1053,11 +1001,6 @@ msgid "User Name"
 msgstr ""
 
 #. module: general
-#: model:general.menu,menu_name:general.users_menu
-msgid "Users"
-msgstr ""
-
-#. module: general
 #: model:ir.model.fields,help:general.field_ir_ui_menu__restrict_user_ids
 msgid "Users restricted from accessing this menu."
 msgstr ""
@@ -1078,12 +1021,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:general.field_general_village__village_name
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Village Name"
-msgstr ""
-
-#. module: general
-#: model:general.menu,menu_name:general.village_menu
-#: model:ir.actions.act_window,name:general.village_action
-msgid "Villages"
 msgstr ""
 
 #. module: general
@@ -1211,4 +1148,63 @@ msgstr ""
 #: code:addons/general/static/src/js/list_add_button.js:0
 #, python-format
 msgid "Add Line"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.department_menu
+#: model:ir.actions.act_window,name:general.department_action
+msgid "Departemen"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.village_menu
+#: model:ir.actions.act_window,name:general.village_action
+msgid "Desa/Kelurahan"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.division_menu
+#: model:ir.actions.act_window,name:general.division_action
+msgid "Divisi"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.district_menu
+#: model:ir.actions.act_window,name:general.district_action
+msgid "Kecamatan"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.city_menu
+#: model:ir.actions.act_window,name:general.city_action
+msgid "Kota"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.others_menu
+msgid "Lainnya"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.location_menu
+#: model:ir.actions.act_window,name:general.location_action
+msgid "Lokasi"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.country_menu
+#: model:ir.actions.act_window,name:general.country_action
+msgid "Negara"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.state_menu
+#: model:ir.actions.act_window,name:general.state_action
+msgid "Provinsi"
+msgstr ""
+
+#. module: general
+#: model:general.menu,menu_name:general.level_grade_menu
+#: model:ir.actions.act_window,name:general.level_grade_action
+msgid "Tingkat / Golongan"
 msgstr ""

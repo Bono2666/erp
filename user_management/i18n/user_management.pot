@@ -125,14 +125,10 @@ msgid "Update"
 msgstr ""
 
 #. module: user_management
-#: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
-msgid "User"
-msgstr ""
-
-#. module: user_management
 #: model:ir.actions.act_window,name:user_management.custom_users_action
 #: model:ir.ui.menu,name:user_management.custom_user_menu
-msgid "Users"
+#: model_terms:ir.ui.view,arch_db:user_management.custom_users_view_form
+msgid "User"
 msgstr ""
 
 #. module: user_management

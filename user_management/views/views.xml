@@ -125,7 +125,7 @@
     <!-- actions opening views on models -->
 
     <record model="ir.actions.act_window" id="user_management.custom_users_action">
-      <field name="name">Users</field>
+      <field name="name">User</field>
       <field name="res_model">general.custom_users</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -159,7 +159,7 @@
 -->
     <!-- menu categories -->
 
-    <menuitem name="Users" id="user_management.custom_user_menu" parent="config.menu_master_data" sequence="1" action="user_management.custom_users_action"/>
+    <menuitem name="User" id="user_management.custom_user_menu" parent="config.menu_master_data" sequence="1" action="user_management.custom_users_action"/>
 
     <!-- Link the access-control menu record (defined in general) to this menu item -->
     <record id="general.users_menu" model="general.menu">

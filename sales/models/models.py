@@ -228,7 +228,7 @@ class NavigationMixin(models.AbstractModel):
 class cust_category(models.Model):
     _name = 'sales.cust_category'
     _inherit = ['navigation.mixin']
-    _description = 'Customer Categories'
+    _description = 'Customer Category'
     _rec_name = 'category_name'
     _menu_code = 'cust_category'
 
@@ -257,7 +257,7 @@ class cust_category(models.Model):
 class cust_type(models.Model):
     _name = 'sales.cust_type'
     _inherit = ['navigation.mixin']
-    _description = 'Customer Types'
+    _description = 'Customer Type'
     _rec_name = 'type_name'
     _menu_code = 'cust_type'
 
@@ -269,7 +269,7 @@ class cust_type(models.Model):
 class cust_area(models.Model):
     _name = 'sales.cust_area'
     _inherit = ['navigation.mixin']
-    _description = 'Customer Areas'
+    _description = 'Customer Area'
     _rec_name = 'area_name'
     _menu_code = 'cust_area'
 
@@ -281,7 +281,7 @@ class cust_area(models.Model):
 class cust_sub_category(models.Model):
     _name = 'sales.cust_sub_category'
     _inherit = ['navigation.mixin']
-    _description = 'Customer Sub Categories'
+    _description = 'Customer Sub Category'
     _rec_name = 'sub_category_name'
     # Maintained inside the Customer Category form, so it follows its access
     _menu_code = 'cust_category'
@@ -353,7 +353,7 @@ class MailComposeMessage(models.TransientModel):
 class customer(models.Model):
     _name = 'sales.customer'
     _inherit = ['navigation.mixin']
-    _description = 'Customers'
+    _description = 'Customer'
     _rec_name = 'customer_name'
     _menu_code = 'customers'
 
@@ -391,7 +391,7 @@ class customer(models.Model):
                 parts.append(rec.country.country_name or '')
             rec.address_display = ', '.join(filter(None, parts))
     sales_name = fields.Many2one(
-        comodel_name='general.custom_users', string='Salesperson', ondelete='set null', index=True, domain=[('menu_ids.menu_id', 'in', ['Sales Orders', 'Quotations', 'Customers'])])
+        comodel_name='general.custom_users', string='Salesperson', ondelete='set null', index=True, domain=[('menu_ids.menu_id.menu_id', 'in', ['sales_order', 'quotation', 'customer'])])
     npwp = fields.Char(string="NPWP")
     cust_category = fields.Many2one(
         comodel_name='sales.cust_category', string='Customer Category', index=True, required=True, ondelete='cascade')
@@ -816,7 +816,7 @@ class bill_to(models.Model):
 class product_type(models.Model):
     _name = 'sales.product_type'
     _inherit = ['navigation.mixin']
-    _description = 'Product Types'
+    _description = 'Product Type'
     _menu_code = 'product_type'
 
     product_type_id = fields.Char(string="Product Type ID")
@@ -827,7 +827,7 @@ class product_type(models.Model):
 class product_category(models.Model):
     _name = 'sales.product_category'
     _inherit = ['navigation.mixin']
-    _description = 'Product Categories'
+    _description = 'Product Category'
     _rec_name = 'category_name'
     _menu_code = 'product_category'
 
@@ -880,7 +880,7 @@ RESERVED_SO_STATES = (
 class products(models.Model):
     _name = 'sales.products'
     _inherit = ['navigation.mixin']
-    _description = 'Products'
+    _description = 'Product'
     _rec_name = 'product_name'
     _menu_code = 'products'
 
@@ -1037,7 +1037,7 @@ class price_condition(models.Model):
     """
     _name = 'sales.price_condition'
     _inherit = ['navigation.mixin']
-    _description = 'Price Conditions'
+    _description = 'Price Condition'
     _rec_name = 'price_name'
     _menu_code = 'price_condition'
     _order = 'id desc'
@@ -1337,7 +1337,7 @@ class discount_wizard(models.TransientModel):
 class sales_order(models.Model):
     _name = 'sales.sales_order'
     _inherit = ['navigation.mixin', 'mail.thread', 'mail.activity.mixin']
-    _description = 'Sales Orders'
+    _description = 'Sales Order'
     _rec_name = 'sales_code'
     _menu_code = 'sales_order'
     _order = 'sales_code desc'
@@ -1363,7 +1363,7 @@ class sales_order(models.Model):
     payment_terms = fields.Many2one(
         comodel_name='sales.payment_terms', string='Payment Terms', ondelete='set null', index=True, domain="[('account_type', '=', 'Customer')]")
     sales_name = fields.Many2one(
-        comodel_name='general.custom_users', string='Salesperson', ondelete='set null', index=True, default=lambda self: self.env['general.custom_users'].search([('user_id', '=', self.env.uid)], limit=1), domain=[('menu_ids.menu_id', 'in', ['Sales Orders', 'Quotations'])])
+        comodel_name='general.custom_users', string='Salesperson', ondelete='set null', index=True, default=lambda self: self.env['general.custom_users'].search([('user_id', '=', self.env.uid)], limit=1), domain=[('menu_ids.menu_id.menu_id', 'in', ['sales_order', 'quotation'])])
     commitment_date = fields.Date(string="Delivery Date")
     expected_date = fields.Date(
         string="Expected Date", default=fields.Date.add(fields.Date.today(), days=7), readonly=True)
@@ -1653,7 +1653,7 @@ class sales_order(models.Model):
     def action_back_to_quotations(self):
         self.ensure_one()
         return {
-            'name': 'Quotation',
+            'name': _('Quotation Order'),
             'type': 'ir.actions.act_window',
             'res_model': 'sales.sales_order',
             'view_mode': 'tree,form',
@@ -1666,7 +1666,7 @@ class sales_order(models.Model):
     def action_back_to_sales(self):
         self.ensure_one()
         return {
-            'name': 'Sales Orders',
+            'name': _('Sales Order'),
             'type': 'ir.actions.act_window',
             'res_model': 'sales.sales_order',
             'view_mode': 'tree,form',
@@ -2710,7 +2710,7 @@ class sales_order_line(models.Model):
 class taxes(models.Model):
     _name = 'sales.taxes'
     _inherit = ['navigation.mixin']
-    _description = 'Taxes'
+    _description = 'Tax'
     _menu_code = 'taxes'
 
     tax_id = fields.Char(string="Tax ID")

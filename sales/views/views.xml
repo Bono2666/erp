@@ -1985,7 +1985,7 @@
     <!-- Action Window Records -->
 
     <record model="ir.actions.act_window" id="sales.price_condition_action">
-      <field name="name">Price Conditions</field>
+      <field name="name">Price Condition</field>
       <field name="res_model">sales.price_condition</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2002,7 +2002,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.customer_action">
-      <field name="name">Customers</field>
+      <field name="name">Customer</field>
       <field name="res_model">sales.customer</field>
       <field name="view_mode">kanban,tree,form</field>
       <field name="target">main</field>
@@ -2042,7 +2042,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.cust_category_action">
-      <field name="name">Customer Categories</field>
+      <field name="name">Customer Category</field>
       <field name="res_model">sales.cust_category</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2053,7 +2053,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.cust_type_action">
-      <field name="name">Customer Types</field>
+      <field name="name">Customer Type</field>
       <field name="res_model">sales.cust_type</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2064,7 +2064,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.cust_area_action">
-      <field name="name">Customer Areas</field>
+      <field name="name">Customer Area</field>
       <field name="res_model">sales.cust_area</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2075,7 +2075,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.products_action">
-      <field name="name">Products</field>
+      <field name="name">Product</field>
       <field name="res_model">sales.products</field>
       <field name="view_mode">kanban,form</field>
       <field name="target">main</field>
@@ -2086,7 +2086,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.product_type_action">
-      <field name="name">Product Types</field>
+      <field name="name">Product Type</field>
       <field name="res_model">sales.product_type</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2097,7 +2097,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.product_unit_action">
-      <field name="name">Units of Measure</field>
+      <field name="name">Unit of Measure</field>
       <field name="res_model">sales.product_unit</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2108,7 +2108,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.taxes_action">
-      <field name="name">Taxes</field>
+      <field name="name">Tax</field>
       <field name="res_model">sales.taxes</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2119,7 +2119,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.quotation_action">
-      <field name="name">Quotations</field>
+      <field name="name">Quotation Order</field>
       <field name="res_model">sales.sales_order</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2138,7 +2138,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.sales_order_action">
-      <field name="name">Sales Orders</field>
+      <field name="name">Sales Order</field>
       <field name="res_model">sales.sales_order</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2163,7 +2163,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="sales.product_category_action">
-      <field name="name">Product Categories</field>
+      <field name="name">Product Category</field>
       <field name="res_model">sales.product_category</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -2206,38 +2206,38 @@
 
     <!-- Transaction -->
     <menuitem name="Transaction" id="sales.menu_transaction" parent="sales.menu_sales_root" sequence="1"/>
-    <menuitem name="Quotations" id="sales.quotation_menu" parent="sales.menu_transaction" action="sales.quotation_action" sequence="3"/>
-    <menuitem name="Sales Orders" id="sales.sales_order_menu" parent="sales.menu_transaction" action="sales.sales_order_action" sequence="1"/>
-    <menuitem name="Sales Approvals" id="sales.sales_approvals_menu" parent="sales.menu_transaction" action="sales.sales_approval_action" sequence="5"/>
+    <menuitem name="Quotation Order" id="sales.quotation_menu" parent="sales.menu_transaction" action="sales.quotation_action" sequence="3"/>
+    <menuitem name="Sales Order" id="sales.sales_order_menu" parent="sales.menu_transaction" action="sales.sales_order_action" sequence="1"/>
+    <menuitem name="Sales Approval" id="sales.sales_approvals_menu" parent="sales.menu_transaction" action="sales.sales_approval_action" sequence="5"/>
 
     <!-- Report -->
     <menuitem name="Report" id="sales.menu_report" parent="sales.menu_sales_root" sequence="3" action="sales.sales_splash_action"/>
 
     <!-- Master Data -->
     <menuitem name="Master Data" id="sales.menu_master_data" parent="sales.menu_sales_root" sequence="2"/>
-    <menuitem name="Customers" id="sales.customer_customer_menu" parent="sales.menu_master_data" action="sales.customer_action" sequence="1"/>
-    <menuitem name="Products" id="sales.product_product_menu" parent="sales.menu_master_data" action="sales.products_action" sequence="2"/>
+    <menuitem name="Customer" id="sales.customer_customer_menu" parent="sales.menu_master_data" action="sales.customer_action" sequence="1"/>
+    <menuitem name="Product" id="sales.product_product_menu" parent="sales.menu_master_data" action="sales.products_action" sequence="2"/>
 
     <!-- Setup -->
     <menuitem name="Setup" id="sales.menu_setup" parent="sales.menu_sales_root" sequence="4"/>
-    <menuitem name="Customers" id="sales.customer_menu" parent="sales.menu_setup" sequence="1"/>
-    <menuitem name="Customer Categories" id="sales.cust_category" parent="sales.customer_menu" action="sales.cust_category_action" sequence="1"/>
-    <menuitem name="Customer Types" id="sales.cust_type" parent="sales.customer_menu" action="sales.cust_type_action" sequence="4"/>
-    <menuitem name="Customer Areas" id="sales.cust_area" parent="sales.customer_menu" action="sales.cust_area_action" sequence="3"/>
+    <menuitem name="Customer" id="sales.customer_menu" parent="sales.menu_setup" sequence="1"/>
+    <menuitem name="Customer Category" id="sales.cust_category" parent="sales.customer_menu" action="sales.cust_category_action" sequence="1"/>
+    <menuitem name="Customer Type" id="sales.cust_type" parent="sales.customer_menu" action="sales.cust_type_action" sequence="4"/>
+    <menuitem name="Customer Area" id="sales.cust_area" parent="sales.customer_menu" action="sales.cust_area_action" sequence="3"/>
 
     <menuitem name="Invoicing" id="sales.invoicing_menu" parent="sales.menu_setup" sequence="2"/>
     <menuitem name="Payment Terms" id="sales.payment_terms_menu_act" parent="sales.invoicing_menu" action="sales.payment_terms_action" sequence="1"/>
     <menuitem name="Terms and Conditions" id="sales.terms_and_conditions_menu_act" parent="sales.invoicing_menu" action="sales.terms_and_conditions_server_action" sequence="2"/>
 
-    <menuitem name="Products" id="sales.product_menu" parent="sales.menu_setup" sequence="3"/>
-    <menuitem name="Product Types" id="product_type_menu_act" parent="sales.product_menu" action="sales.product_type_action" sequence="1"/>
-    <menuitem name="Product Categories" id="product_category_menu_act" parent="sales.product_menu" action="sales.product_category_action" sequence="2"/>
-    <menuitem name="Units of Measure" id="product_unit_menu_act" parent="sales.product_menu" action="sales.product_unit_action" sequence="3"/>
+    <menuitem name="Product" id="sales.product_menu" parent="sales.menu_setup" sequence="3"/>
+    <menuitem name="Product Type" id="product_type_menu_act" parent="sales.product_menu" action="sales.product_type_action" sequence="1"/>
+    <menuitem name="Product Category" id="product_category_menu_act" parent="sales.product_menu" action="sales.product_category_action" sequence="2"/>
+    <menuitem name="Unit of Measure" id="product_unit_menu_act" parent="sales.product_menu" action="sales.product_unit_action" sequence="3"/>
 
-    <menuitem name="Taxes" id="sales.taxes_menu_act" parent="sales.menu_setup" action="sales.taxes_action" sequence="4"/>
-    <menuitem name="Price Conditions" id="sales.price_condition_menu" parent="sales.menu_setup" action="sales.price_condition_action" sequence="5"/>
+    <menuitem name="Tax" id="sales.taxes_menu_act" parent="sales.menu_setup" action="sales.taxes_action" sequence="4"/>
+    <menuitem name="Price Condition" id="sales.price_condition_menu" parent="sales.menu_setup" action="sales.price_condition_action" sequence="5"/>
 
-    <menuitem name="Approvals" id="sales.approval_matrix_menu" parent="sales.menu_setup" sequence="6"/>
+    <menuitem name="Approval" id="sales.approval_matrix_menu" parent="sales.menu_setup" sequence="6"/>
     <menuitem name="Approval Matrix" id="sales.approval_matrix_menu_act" parent="sales.approval_matrix_menu" action="sales.approval_matrix_action" sequence="1"/>
 
     <!-- Help -->
@@ -2312,7 +2312,7 @@
     </record>
 
     <record id="sales_delivery_action" model="ir.actions.act_window">
-      <field name="name">Delivery Orders</field>
+      <field name="name">Delivery Order</field>
       <field name="res_model">sales.delivery</field>
       <field name="view_mode">tree,form</field>
       <field name="help" type="html">
@@ -2322,7 +2322,7 @@
       </field>
     </record>
 
-    <menuitem name="Delivery Orders" id="sales.delivery_orders_menu" parent="sales.menu_transaction" action="sales_delivery_action" sequence="4"/>
+    <menuitem name="Delivery Order" id="sales.delivery_orders_menu" parent="sales.menu_transaction" action="sales_delivery_action" sequence="4"/>
 
     
 

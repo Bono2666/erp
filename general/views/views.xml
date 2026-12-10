@@ -912,7 +912,7 @@
         <field name="target">new</field> <!-- Membuka sebagai Popup agar fokus -->
     </record>
     <record model="ir.actions.act_window" id="general.company_action">
-      <field name="name">Companies</field>
+      <field name="name">Company</field>
       <field name="res_model">general.company</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -921,7 +921,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.location_action">
-      <field name="name">Locations</field>
+      <field name="name">Lokasi</field>
       <field name="res_model">general.location</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -930,7 +930,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.division_action">
-      <field name="name">Divisions</field>
+      <field name="name">Divisi</field>
       <field name="res_model">general.division</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -939,7 +939,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.level_grade_action">
-      <field name="name">Levels / Grades</field>
+      <field name="name">Tingkat / Golongan</field>
       <field name="res_model">general.level_grade</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -949,7 +949,7 @@
     </record>
 
     <record model="ir.actions.act_window" id="general.country_action">
-      <field name="name">Countries</field>
+      <field name="name">Negara</field>
       <field name="res_model">general.country</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -960,7 +960,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.state_action">
-      <field name="name">States</field>
+      <field name="name">Provinsi</field>
       <field name="res_model">general.state</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -971,7 +971,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.city_action">
-      <field name="name">Cities</field>
+      <field name="name">Kota</field>
       <field name="res_model">general.city</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -982,7 +982,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.district_action">
-      <field name="name">Districts</field>
+      <field name="name">Kecamatan</field>
       <field name="res_model">general.district</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -993,7 +993,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.village_action">
-      <field name="name">Villages</field>
+      <field name="name">Desa/Kelurahan</field>
       <field name="res_model">general.village</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -1004,7 +1004,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.position_action">
-      <field name="name">Positions</field>
+      <field name="name">Position</field>
       <field name="res_model">general.position</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>
@@ -1015,7 +1015,7 @@
       </field>
     </record>
     <record model="ir.actions.act_window" id="general.department_action">
-      <field name="name">Departments</field>
+      <field name="name">Departemen</field>
       <field name="res_model">general.department</field>
       <field name="view_mode">tree,form</field>
       <field name="target">main</field>

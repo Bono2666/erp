@@ -9,21 +9,21 @@
     <menuitem name="Transaction" id="menu_transaction" parent="menu_root" action="general.general_splash_action" sequence="1"/>
 
     <menuitem name="Master Data" id="menu_master_data" parent="menu_root" sequence="2"/>
-    <menuitem name="Others" id="menu_others" parent="menu_master_data" sequence="100"/>
-    <menuitem name="Countries" id="menu_country" parent="menu_others" action="general.country_action" sequence="1"/>
-    <menuitem name="States" id="menu_state" parent="menu_others" action="general.state_action" sequence="2"/>
-    <menuitem name="Cities" id="menu_city" parent="menu_others" action="general.city_action" sequence="3"/>
-    <menuitem name="Districts" id="menu_district" parent="menu_others" action="general.district_action" sequence="4"/>
-    <menuitem name="Villages" id="menu_village" parent="menu_others" action="general.village_action" sequence="5"/>
-    <menuitem name="Departments" id="menu_department" parent="menu_others" action="general.department_action" sequence="7"/>
-    <menuitem name="Locations" id="menu_location" parent="menu_others" action="general.location_action" sequence="8"/>
-    <menuitem name="Divisions" id="menu_division" parent="menu_others" action="general.division_action" sequence="9"/>
-    <menuitem name="Levels / Grades" id="menu_level_grade" parent="menu_others" action="general.level_grade_action" sequence="10"/>
+    <menuitem name="Lainnya" id="menu_others" parent="menu_master_data" sequence="100"/>
+    <menuitem name="Negara" id="menu_country" parent="menu_others" action="general.country_action" sequence="1"/>
+    <menuitem name="Provinsi" id="menu_state" parent="menu_others" action="general.state_action" sequence="2"/>
+    <menuitem name="Kota" id="menu_city" parent="menu_others" action="general.city_action" sequence="3"/>
+    <menuitem name="Kecamatan" id="menu_district" parent="menu_others" action="general.district_action" sequence="4"/>
+    <menuitem name="Desa/Kelurahan" id="menu_village" parent="menu_others" action="general.village_action" sequence="5"/>
+    <menuitem name="Departemen" id="menu_department" parent="menu_others" action="general.department_action" sequence="7"/>
+    <menuitem name="Lokasi" id="menu_location" parent="menu_others" action="general.location_action" sequence="8"/>
+    <menuitem name="Divisi" id="menu_division" parent="menu_others" action="general.division_action" sequence="9"/>
+    <menuitem name="Tingkat / Golongan" id="menu_level_grade" parent="menu_others" action="general.level_grade_action" sequence="10"/>
 
     <menuitem name="Report" id="menu_report" parent="menu_root" action="general.general_splash_action" sequence="3"/>
 
     <menuitem name="Setup" id="menu_setup" parent="menu_root" sequence="4"/>
-    <menuitem name="Companies" id="menu_company" parent="menu_setup" action="general.company_action" sequence="1"/>
+    <menuitem name="Company" id="menu_company" parent="menu_setup" action="general.company_action" sequence="1"/>
 
     <menuitem name="Help" id="menu_help" parent="menu_root" action="general.general_splash_action" sequence="5"/>
 

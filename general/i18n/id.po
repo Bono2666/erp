@@ -140,12 +140,6 @@ msgid "Change Password Preferences"
 msgstr "Preferensi Ubah Kata Sandi"
 
 #. module: general
-#: model:general.menu,menu_name:general.city_menu
-#: model:ir.actions.act_window,name:general.city_action
-msgid "Cities"
-msgstr "Kota"
-
-#. module: general
 #: model:ir.model,name:general.model_general_city
 #: model:ir.model.fields,field_description:general.field_general_district__city_ref
 #: model_terms:ir.ui.view,arch_db:general.city_view_form
@@ -167,10 +161,6 @@ msgstr "Nama Kota"
 #. module: general
 #: model:general.menu,menu_name:general.company_menu
 #: model:ir.actions.act_window,name:general.company_action
-msgid "Companies"
-msgstr "Perusahaan"
-
-#. module: general
 #: model:ir.model,name:general.model_general_company
 #: model_terms:ir.ui.view,arch_db:general.company_view_form
 msgid "Company"
@@ -204,12 +194,6 @@ msgstr "Konfirmasi Kata Sandi"
 #: model:ir.model.fields,field_description:general.field_general_password__confirm_password
 msgid "Confirmation Password"
 msgstr "Konfirmasi Kata Sandi"
-
-#. module: general
-#: model:general.menu,menu_name:general.country_menu
-#: model:ir.actions.act_window,name:general.country_action
-msgid "Countries"
-msgstr "Negara"
 
 #. module: general
 #: model:ir.model,name:general.model_general_country
@@ -364,8 +348,6 @@ msgid "Department Name"
 msgstr "Nama Departemen"
 
 #. module: general
-#: model:general.menu,menu_name:general.department_menu
-#: model:ir.actions.act_window,name:general.department_action
 #: model:ir.model.fields,field_description:general.field_general_division__department_ids
 msgid "Departments"
 msgstr "Departemen"
@@ -412,12 +394,6 @@ msgid "District Name"
 msgstr "Nama Kecamatan"
 
 #. module: general
-#: model:general.menu,menu_name:general.district_menu
-#: model:ir.actions.act_window,name:general.district_action
-msgid "Districts"
-msgstr "Kecamatan"
-
-#. module: general
 #: model:ir.model,name:general.model_general_division
 #: model:ir.model.fields,field_description:general.field_general_department__division_id
 #: model_terms:ir.ui.view,arch_db:general.division_view_form
@@ -435,12 +411,6 @@ msgstr "ID Divisi"
 #: model_terms:ir.ui.view,arch_db:general.division_view_form
 msgid "Division Name"
 msgstr "Nama Divisi"
-
-#. module: general
-#: model:general.menu,menu_name:general.division_menu
-#: model:ir.actions.act_window,name:general.division_action
-msgid "Divisions"
-msgstr "Divisi"
 
 #. module: general
 #: model_terms:ir.ui.view,arch_db:general.city_view_form
@@ -629,12 +599,6 @@ msgid "Level / Grade Name"
 msgstr "Nama Tingkat / Golongan"
 
 #. module: general
-#: model:general.menu,menu_name:general.level_grade_menu
-#: model:ir.actions.act_window,name:general.level_grade_action
-msgid "Levels / Grades"
-msgstr "Tingkat / Golongan"
-
-#. module: general
 #: model:ir.model,name:general.model_general_location
 #: model_terms:ir.ui.view,arch_db:general.location_view_form
 msgid "Location"
@@ -651,12 +615,6 @@ msgstr "ID Lokasi"
 #: model_terms:ir.ui.view,arch_db:general.location_view_form
 msgid "Location Name"
 msgstr "Nama Lokasi"
-
-#. module: general
-#: model:general.menu,menu_name:general.location_menu
-#: model:ir.actions.act_window,name:general.location_action
-msgid "Locations"
-msgstr "Lokasi"
 
 #. module: general
 #. odoo-javascript
@@ -759,11 +717,6 @@ msgid "Old Password"
 msgstr "Kata Sandi Lama"
 
 #. module: general
-#: model:general.menu,menu_name:general.others_menu
-msgid "Others"
-msgstr "Lainnya"
-
-#. module: general
 #: model:ir.model.fields,field_description:general.field_general_menu__parent_menu
 msgid "Parent Menu"
 msgstr "Menu Induk"
@@ -801,6 +754,7 @@ msgid "Please verify your old password first."
 msgstr "Harap verifikasi kata sandi lama Anda terlebih dahulu."
 
 #. module: general
+#: model:ir.actions.act_window,name:general.position_action
 #: model:ir.model,name:general.model_general_position
 #: model_terms:ir.ui.view,arch_db:general.position_view_form
 msgid "Position"
@@ -819,7 +773,6 @@ msgid "Position Name"
 msgstr "Nama Posisi"
 
 #. module: general
-#: model:ir.actions.act_window,name:general.position_action
 #: model:ir.model.fields,field_description:general.field_general_department__position_ids
 msgid "Positions"
 msgstr "Posisi"
@@ -921,12 +874,6 @@ msgid "State Name"
 msgstr "Nama Provinsi"
 
 #. module: general
-#: model:general.menu,menu_name:general.state_menu
-#: model:ir.actions.act_window,name:general.state_action
-msgid "States"
-msgstr "Provinsi"
-
-#. module: general
 #. odoo-python
 #: code:addons/general/models/models.py:0
 #: code:addons/general/models/models.py:0
@@ -958,6 +905,7 @@ msgid "Used to log into the system"
 msgstr "Digunakan untuk masuk ke sistem"
 
 #. module: general
+#: model:general.menu,menu_name:general.users_menu
 #: model:ir.model,name:general.model_general_custom_users
 #: model:ir.model,name:general.model_res_users
 #: model:ir.model.fields,field_description:general.field_general_auth__custom_user_id
@@ -1053,11 +1001,6 @@ msgid "User Name"
 msgstr "Nama Pengguna"
 
 #. module: general
-#: model:general.menu,menu_name:general.users_menu
-msgid "Users"
-msgstr "Pengguna"
-
-#. module: general
 #: model:ir.model.fields,help:general.field_ir_ui_menu__restrict_user_ids
 msgid "Users restricted from accessing this menu."
 msgstr "Pengguna yang dibatasi untuk mengakses menu ini."
@@ -1079,12 +1022,6 @@ msgstr "ID Desa/Kelurahan"
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "Village Name"
 msgstr "Nama Desa/Kelurahan"
-
-#. module: general
-#: model:general.menu,menu_name:general.village_menu
-#: model:ir.actions.act_window,name:general.village_action
-msgid "Villages"
-msgstr "Desa/Kelurahan"
 
 #. module: general
 #. odoo-python
@@ -1212,3 +1149,62 @@ msgstr "cth. VILL-001"
 #, python-format
 msgid "Add Line"
 msgstr "Tambah"
+
+#. module: general
+#: model:general.menu,menu_name:general.department_menu
+#: model:ir.actions.act_window,name:general.department_action
+msgid "Departemen"
+msgstr "Departemen"
+
+#. module: general
+#: model:general.menu,menu_name:general.village_menu
+#: model:ir.actions.act_window,name:general.village_action
+msgid "Desa/Kelurahan"
+msgstr "Desa/Kelurahan"
+
+#. module: general
+#: model:general.menu,menu_name:general.division_menu
+#: model:ir.actions.act_window,name:general.division_action
+msgid "Divisi"
+msgstr "Divisi"
+
+#. module: general
+#: model:general.menu,menu_name:general.district_menu
+#: model:ir.actions.act_window,name:general.district_action
+msgid "Kecamatan"
+msgstr "Kecamatan"
+
+#. module: general
+#: model:general.menu,menu_name:general.city_menu
+#: model:ir.actions.act_window,name:general.city_action
+msgid "Kota"
+msgstr "Kota"
+
+#. module: general
+#: model:general.menu,menu_name:general.others_menu
+msgid "Lainnya"
+msgstr "Lainnya"
+
+#. module: general
+#: model:general.menu,menu_name:general.location_menu
+#: model:ir.actions.act_window,name:general.location_action
+msgid "Lokasi"
+msgstr "Lokasi"
+
+#. module: general
+#: model:general.menu,menu_name:general.country_menu
+#: model:ir.actions.act_window,name:general.country_action
+msgid "Negara"
+msgstr "Negara"
+
+#. module: general
+#: model:general.menu,menu_name:general.state_menu
+#: model:ir.actions.act_window,name:general.state_action
+msgid "Provinsi"
+msgstr "Provinsi"
+
+#. module: general
+#: model:general.menu,menu_name:general.level_grade_menu
+#: model:ir.actions.act_window,name:general.level_grade_action
+msgid "Tingkat / Golongan"
+msgstr "Tingkat / Golongan"

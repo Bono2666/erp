@@ -429,14 +429,14 @@
 
     <!-- Position Action -->
     <record id="hcm.position_action" model="ir.actions.act_window">
-      <field name="name">Positions</field>
+      <field name="name">Position</field>
       <field name="res_model">hcm.position</field>
       <field name="view_mode">tree,form</field>
     </record>
 
     <!-- Employee Action -->
     <record id="hcm.employee_action" model="ir.actions.act_window">
-      <field name="name">Employees</field>
+      <field name="name">Employee</field>
       <field name="res_model">hcm.employee</field>
       <field name="view_mode">kanban,tree,form</field>
     </record>
@@ -476,14 +476,14 @@
 
     <!-- Employees -->
     <menuitem id="menu_hcm_employee"
-              name="Employees"
+              name="Employee"
               parent="menu_hcm_master_data"
               sequence="1"
               action="hcm.employee_action"/>
 
     <!-- Positions -->
     <menuitem id="menu_hcm_position"
-              name="Positions"
+              name="Position"
               parent="menu_hcm_master_data"
               sequence="2"
               action="hcm.position_action"/>

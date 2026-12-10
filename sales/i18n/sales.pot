@@ -413,12 +413,6 @@ msgid "Approval Status"
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.sales_approval_menu
-#: model:ir.ui.menu,name:sales.approval_matrix_menu
-msgid "Approvals"
-msgstr ""
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_approval_log__approve
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
 msgid "Approve"
@@ -1052,6 +1046,10 @@ msgid "Current Approver Name"
 msgstr ""
 
 #. module: sales
+#: model:general.menu,menu_name:sales.customers_menu
+#: model:general.menu,menu_name:sales.customers_setup_menu
+#: model:ir.actions.act_window,name:sales.customer_action
+#: model:ir.model,name:sales.model_sales_customer
 #: model:ir.model.fields,field_description:sales.field_sales_bill_to__customer_id
 #: model:ir.model.fields,field_description:sales.field_sales_delivery__customer_id
 #: model:ir.model.fields,field_description:sales.field_sales_invoice__customer_id
@@ -1061,6 +1059,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__customer_id
 #: model:ir.model.fields,field_description:sales.field_sales_ship_to__customer_id
 #: model:ir.model.fields,field_description:sales.field_sales_sold_to__customer_id
+#: model:ir.ui.menu,name:sales.customer_customer_menu
+#: model:ir.ui.menu,name:sales.customer_menu
 #: model_terms:ir.ui.view,arch_db:sales.customer_kanban
 #: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_tree
@@ -1073,29 +1073,21 @@ msgid "Customer Address"
 msgstr ""
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_customer__cust_area
-msgid "Customer Area"
-msgstr ""
-
-#. module: sales
 #: model:general.menu,menu_name:sales.cust_area_menu
 #: model:ir.actions.act_window,name:sales.cust_area_action
 #: model:ir.model,name:sales.model_sales_cust_area
+#: model:ir.model.fields,field_description:sales.field_sales_customer__cust_area
 #: model:ir.ui.menu,name:sales.cust_area
-msgid "Customer Areas"
+msgid "Customer Area"
 msgstr ""
 
 #. module: sales
 #: model:general.menu,menu_name:sales.cust_category_menu
 #: model:ir.actions.act_window,name:sales.cust_category_action
 #: model:ir.model,name:sales.model_sales_cust_category
-#: model:ir.ui.menu,name:sales.cust_category
-msgid "Customer Categories"
-msgstr ""
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_sub_category__category_ref
 #: model:ir.model.fields,field_description:sales.field_sales_customer__cust_category
+#: model:ir.ui.menu,name:sales.cust_category
 msgid "Customer Category"
 msgstr ""
 
@@ -1117,13 +1109,13 @@ msgid "Customer Name"
 msgstr ""
 
 #. module: sales
-#: model:ir.model,name:sales.model_sales_cust_sub_category
 #: model:ir.model.fields,field_description:sales.field_sales_cust_category__sub_category_ids
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
 msgid "Customer Sub Categories"
 msgstr ""
 
 #. module: sales
+#: model:ir.model,name:sales.model_sales_cust_sub_category
 #: model:ir.model.fields,field_description:sales.field_sales_customer__cust_sub_category
 msgid "Customer Sub Category"
 msgstr ""
@@ -1135,27 +1127,17 @@ msgid "Customer Tax"
 msgstr ""
 
 #. module: sales
+#: model:general.menu,menu_name:sales.cust_type_menu
+#: model:ir.actions.act_window,name:sales.cust_type_action
+#: model:ir.model,name:sales.model_sales_cust_type
 #: model:ir.model.fields,field_description:sales.field_sales_customer__cust_type
+#: model:ir.ui.menu,name:sales.cust_type
 msgid "Customer Type"
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.cust_type_menu
-#: model:ir.actions.act_window,name:sales.cust_type_action
-#: model:ir.model,name:sales.model_sales_cust_type
-#: model:ir.ui.menu,name:sales.cust_type
-msgid "Customer Types"
-msgstr ""
-
-#. module: sales
-#: model:general.menu,menu_name:sales.customers_menu
-#: model:general.menu,menu_name:sales.customers_setup_menu
-#: model:ir.actions.act_window,name:sales.customer_action
-#: model:ir.model,name:sales.model_sales_customer
 #: model:ir.model.fields,field_description:sales.field_mail_compose_message__customer_ids
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_ids
-#: model:ir.ui.menu,name:sales.customer_customer_menu
-#: model:ir.ui.menu,name:sales.customer_menu
 msgid "Customers"
 msgstr ""
 
@@ -1231,15 +1213,11 @@ msgid "Delivery Number"
 msgstr ""
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.sales_delivery_form_view
-msgid "Delivery Order"
-msgstr ""
-
-#. module: sales
 #: model:general.menu,menu_name:sales.delivery_menu
 #: model:ir.actions.act_window,name:sales.sales_delivery_action
 #: model:ir.ui.menu,name:sales.delivery_orders_menu
-msgid "Delivery Orders"
+#: model_terms:ir.ui.view,arch_db:sales.sales_delivery_form_view
+msgid "Delivery Order"
 msgstr ""
 
 #. module: sales
@@ -2514,9 +2492,13 @@ msgid "Price"
 msgstr ""
 
 #. module: sales
+#: model:general.menu,menu_name:sales.price_conditions_menu
+#: model:ir.actions.act_window,name:sales.price_condition_action
+#: model:ir.model,name:sales.model_sales_price_condition
 #: model:ir.model.fields,field_description:sales.field_sales_customer__price_condition_ids
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition_customer__price_id
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__price_id
+#: model:ir.ui.menu,name:sales.price_condition_menu
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 msgid "Price Condition"
 msgstr ""
@@ -2544,14 +2526,6 @@ msgid ""
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.price_conditions_menu
-#: model:ir.actions.act_window,name:sales.price_condition_action
-#: model:ir.model,name:sales.model_sales_price_condition
-#: model:ir.ui.menu,name:sales.price_condition_menu
-msgid "Price Conditions"
-msgstr ""
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__price_name
 #: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
 msgid "Price Name"
@@ -2568,6 +2542,10 @@ msgid "Print"
 msgstr ""
 
 #. module: sales
+#: model:general.menu,menu_name:sales.product_parent_menu
+#: model:general.menu,menu_name:sales.products_menu
+#: model:ir.actions.act_window,name:sales.products_action
+#: model:ir.model,name:sales.model_sales_products
 #: model:ir.model.fields,field_description:sales.field_sales_bom__product_id
 #: model:ir.model.fields,field_description:sales.field_sales_delivery_line__product_id
 #: model:ir.model.fields,field_description:sales.field_sales_invoice_journal_item__product_id
@@ -2576,6 +2554,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__product_id
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order_line__product_id
 #: model:ir.model.fields.selection,name:sales.selection__sales_invoice_journal_item__line_type__product
+#: model:ir.ui.menu,name:sales.product_menu
+#: model:ir.ui.menu,name:sales.product_product_menu
 #: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
 #: model_terms:ir.ui.view,arch_db:sales.products_kanban
 msgid "Product"
@@ -2585,12 +2565,8 @@ msgstr ""
 #: model:general.menu,menu_name:sales.product_category_menu
 #: model:ir.actions.act_window,name:sales.product_category_action
 #: model:ir.model,name:sales.model_sales_product_category
-#: model:ir.ui.menu,name:sales.product_category_menu_act
-msgid "Product Categories"
-msgstr ""
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_category
+#: model:ir.ui.menu,name:sales.product_category_menu_act
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Product Category"
 msgstr ""
@@ -2618,9 +2594,13 @@ msgid "Product Name"
 msgstr ""
 
 #. module: sales
+#: model:general.menu,menu_name:sales.product_type_menu
+#: model:ir.actions.act_window,name:sales.product_type_action
+#: model:ir.model,name:sales.model_sales_product_type
 #: model:ir.model.fields,field_description:sales.field_sales_product_category__product_type
 #: model:ir.model.fields,field_description:sales.field_sales_product_type__name
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_type
+#: model:ir.ui.menu,name:sales.product_type_menu_act
 #: model_terms:ir.ui.view,arch_db:sales.product_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Product Type"
@@ -2630,14 +2610,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_product_type__product_type_id
 #: model_terms:ir.ui.view,arch_db:sales.product_type_view_form
 msgid "Product Type ID"
-msgstr ""
-
-#. module: sales
-#: model:general.menu,menu_name:sales.product_type_menu
-#: model:ir.actions.act_window,name:sales.product_type_action
-#: model:ir.model,name:sales.model_sales_product_type
-#: model:ir.ui.menu,name:sales.product_type_menu_act
-msgid "Product Types"
 msgstr ""
 
 #. module: sales
@@ -2652,12 +2624,6 @@ msgid "Product Units"
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.product_parent_menu
-#: model:general.menu,menu_name:sales.products_menu
-#: model:ir.actions.act_window,name:sales.products_action
-#: model:ir.model,name:sales.model_sales_products
-#: model:ir.ui.menu,name:sales.product_menu
-#: model:ir.ui.menu,name:sales.product_product_menu
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Products"
 msgstr ""
@@ -2718,13 +2684,6 @@ msgstr ""
 #: model:mail.template,subject:sales.email_template_compressor_quotation
 msgid ""
 "Quotation {{ object.sales_code }} - {{ object.customer_id.customer_name }}"
-msgstr ""
-
-#. module: sales
-#: model:general.menu,menu_name:sales.sales_quotation_menu
-#: model:ir.actions.act_window,name:sales.quotation_action
-#: model:ir.ui.menu,name:sales.quotation_menu
-msgid "Quotations"
 msgstr ""
 
 #. module: sales
@@ -2927,12 +2886,6 @@ msgid "Sales Approval Matrix"
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.approvals_sales_menu
-#: model:ir.ui.menu,name:sales.sales_approvals_menu
-msgid "Sales Approvals"
-msgstr ""
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__sales_code
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_tree
 msgid "Sales Code"
@@ -2971,7 +2924,11 @@ msgstr ""
 
 #. module: sales
 #. odoo-python
-#: code:addons/sales/models/models.py:0
+#, python-format
+#: code:addons/sales/models/models.py:0 code:addons/sales/models/models.py:0
+#: model:general.menu,menu_name:sales.sales_orders_menu
+#: model:ir.actions.act_window,name:sales.sales_order_action
+#: model:ir.model,name:sales.model_sales_sales_order
 #: model:ir.model.fields,field_description:sales.field_sales_approve_wizard__sales_order_id
 #: model:ir.model.fields,field_description:sales.field_sales_create_invoice_wizard__sales_order_id
 #: model:ir.model.fields,field_description:sales.field_sales_delivery__sales_order_id
@@ -2982,9 +2939,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_sales_approval_log__sales_order_id
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order_line__sales_order_id
 #: model:ir.model.fields.selection,name:sales.selection__sales_sales_order__state__sale
+#: model:ir.ui.menu,name:sales.sales_order_menu
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
 #: model_terms:ir.ui.view,arch_db:sales.sales_delivery_form_view
-#, python-format
 msgid "Sales Order"
 msgstr ""
 
@@ -3002,14 +2959,6 @@ msgstr ""
 #. module: sales
 #: model:mail.template,name:sales.email_template_sales_approval_request
 msgid "Sales Order: Approval Request"
-msgstr ""
-
-#. module: sales
-#: model:general.menu,menu_name:sales.sales_orders_menu
-#: model:ir.actions.act_window,name:sales.sales_order_action
-#: model:ir.model,name:sales.model_sales_sales_order
-#: model:ir.ui.menu,name:sales.sales_order_menu
-msgid "Sales Orders"
 msgstr ""
 
 #. module: sales
@@ -3280,9 +3229,13 @@ msgid "Tags"
 msgstr ""
 
 #. module: sales
+#: model:general.menu,menu_name:sales.taxes_menu
+#: model:ir.actions.act_window,name:sales.taxes_action
+#: model:ir.model,name:sales.model_sales_taxes
 #: model:ir.model.fields,field_description:sales.field_sales_invoice_journal_item__tax_id
 #: model:ir.model.fields,field_description:sales.field_sales_invoice_line__tax_id
 #: model:ir.model.fields.selection,name:sales.selection__sales_invoice_journal_item__line_type__tax
+#: model:ir.ui.menu,name:sales.taxes_menu_act
 msgid "Tax"
 msgstr ""
 
@@ -3314,11 +3267,7 @@ msgid "Tax Percentage (%)"
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.taxes_menu
-#: model:ir.actions.act_window,name:sales.taxes_action
-#: model:ir.model,name:sales.model_sales_taxes
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order_line__taxes
-#: model:ir.ui.menu,name:sales.taxes_menu_act
 msgid "Taxes"
 msgstr ""
 
@@ -3490,16 +3439,12 @@ msgid "Unit Price"
 msgstr ""
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_product_unit__uom
-#: model_terms:ir.ui.view,arch_db:sales.product_unit_view_form
-msgid "Unit of Measure"
-msgstr ""
-
-#. module: sales
 #: model:general.menu,menu_name:sales.product_unit_menu
 #: model:ir.actions.act_window,name:sales.product_unit_action
+#: model:ir.model.fields,field_description:sales.field_sales_product_unit__uom
 #: model:ir.ui.menu,name:sales.product_unit_menu_act
-msgid "Units of Measure"
+#: model_terms:ir.ui.view,arch_db:sales.product_unit_view_form
+msgid "Unit of Measure"
 msgstr ""
 
 #. module: sales
@@ -3992,7 +3937,29 @@ msgstr ""
 
 #. module: sales
 #. odoo-python
-#: code:addons/sales/models/models.py:0
 #, python-format
+#: code:addons/sales/models/models.py:0 code:addons/sales/models/models.py:0
 msgid "The validity period must end after it starts."
+msgstr ""
+
+#. module: sales
+#: model:general.menu,menu_name:sales.sales_approval_menu
+#: model:ir.ui.menu,name:sales.approval_matrix_menu
+msgid "Approval"
+msgstr ""
+
+#. module: sales
+#. odoo-python
+#, python-format
+#: code:addons/sales/models/models.py:0
+#: model:general.menu,menu_name:sales.sales_quotation_menu
+#: model:ir.actions.act_window,name:sales.quotation_action
+#: model:ir.ui.menu,name:sales.quotation_menu
+msgid "Quotation Order"
+msgstr ""
+
+#. module: sales
+#: model:general.menu,menu_name:sales.approvals_sales_menu
+#: model:ir.ui.menu,name:sales.sales_approvals_menu
+msgid "Sales Approval"
 msgstr ""

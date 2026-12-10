@@ -188,6 +188,9 @@ class NavigationMixin(models.AbstractModel):
     _name = 'navigation.mixin'
     _description = 'Navigation Mixin'
 
+    # Language this model's screens always use (None: the user's language)
+    _screen_lang = None
+
     model_description = fields.Char(compute='_compute_model_description', default=lambda self: self._translated_description())
     user_can_read = fields.Boolean(compute='_compute_custom_permissions')
     user_can_create = fields.Boolean(
@@ -195,8 +198,15 @@ class NavigationMixin(models.AbstractModel):
     user_can_update = fields.Boolean(compute='_compute_custom_permissions')
     user_can_delete = fields.Boolean(compute='_compute_custom_permissions')
 
+    def _with_screen_lang(self):
+        lang = self._screen_lang
+        if lang and lang in dict(self.env['res.lang'].get_installed()):
+            return self.with_context(lang=lang)
+        return self
+
     @api.model
     def get_views(self, views, options=None):
+        self = self._with_screen_lang()
         res = super().get_views(views, options=options)
         # Before the access check below rewrites create="0" for users without
         # create rights: New must still render (greyed out) for them.
@@ -304,7 +314,8 @@ class NavigationMixin(models.AbstractModel):
                 record.user_can_delete = False
 
     def _translated_description(self):
-        """Model description translated into the current user's language."""
+        """Model description translated into the screen's language."""
+        self = self._with_screen_lang()
         return self.env['ir.model'].sudo()._get(self._name).name or self._description
 
     def _compute_model_description(self):
@@ -497,6 +508,7 @@ class country(models.Model):
     _description = 'Country'
     _rec_name = 'country_name'
     _menu_code = 'country'
+    _screen_lang = 'id_ID'
 
     country_id = fields.Char(string="Country ID")
     country_name = fields.Char(string="Country Name")
@@ -528,6 +540,7 @@ class state(models.Model):
     _description = 'State'
     _rec_name = 'state_name'
     _menu_code = 'state'
+    _screen_lang = 'id_ID'
 
     state_id = fields.Char(string="State ID")
     state_name = fields.Char(string="State Name")
@@ -563,6 +576,7 @@ class city(models.Model):
     _description = 'City'
     _rec_name = 'city_name'
     _menu_code = 'city'
+    _screen_lang = 'id_ID'
 
     city_id = fields.Char(string="City ID")
     city_name = fields.Char(string="City Name")
@@ -598,6 +612,7 @@ class district(models.Model):
     _description = 'District'
     _rec_name = 'district_name'
     _menu_code = 'district'
+    _screen_lang = 'id_ID'
 
     district_id = fields.Char(string="District ID")
     district_name = fields.Char(string="District Name")
@@ -633,6 +648,7 @@ class village(models.Model):
     _description = 'Village'
     _rec_name = 'village_name'
     _menu_code = 'village'
+    _screen_lang = 'id_ID'
 
     village_id = fields.Char(string="Village ID")
     village_name = fields.Char(string="Village Name")
@@ -682,6 +698,7 @@ class department(models.Model):
     _description = 'Department'
     _rec_name = 'department_name'
     _menu_code = 'department'
+    _screen_lang = 'id_ID'
 
     department_id = fields.Char(string="Department ID")
     department_name = fields.Char(string="Department Name")
@@ -710,6 +727,7 @@ class location(models.Model):
     _description = 'Location'
     _rec_name = 'location_name'
     _menu_code = 'location'
+    _screen_lang = 'id_ID'
 
     location_id = fields.Char(string="Location ID")
     location_name = fields.Char(string="Location Name")
@@ -722,6 +740,7 @@ class division(models.Model):
     _description = 'Division'
     _rec_name = 'division_name'
     _menu_code = 'division'
+    _screen_lang = 'id_ID'
 
     division_id = fields.Char(string="Division ID")
     division_name = fields.Char(string="Division Name")
@@ -736,6 +755,7 @@ class level_grade(models.Model):
     _description = 'Level / Grade'
     _rec_name = 'level_name'
     _menu_code = 'level_grade'
+    _screen_lang = 'id_ID'
 
     level_id = fields.Char(string="Level / Grade ID")
     level_name = fields.Char(string="Level / Grade Name")

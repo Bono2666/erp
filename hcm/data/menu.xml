@@ -40,13 +40,13 @@
 
     <record id="hcm_employee_menu" model="general.menu">
         <field name="menu_id">hcm_employee</field>
-        <field name="menu_name">Employees</field>
+        <field name="menu_name">Employee</field>
         <field name="parent_menu">hcm_master_data</field>
         <field name="ui_menu_id" ref="hcm.menu_hcm_employee"/>
     </record>
     <record id="hcm_position_menu" model="general.menu">
         <field name="menu_id">hcm_position</field>
-        <field name="menu_name">Positions</field>
+        <field name="menu_name">Position</field>
         <field name="parent_menu">hcm_master_data</field>
         <field name="ui_menu_id" ref="hcm.menu_hcm_position"/>
     </record>

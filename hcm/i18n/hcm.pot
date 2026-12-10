@@ -298,11 +298,14 @@ msgid "Email"
 msgstr ""
 
 #. module: hcm
+#: model:general.menu,menu_name:hcm.hcm_employee_menu
+#: model:ir.actions.act_window,name:hcm.employee_action
 #: model:ir.model,name:hcm.model_hcm_employee
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee_certificate__employee_id
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee_education__employee_id
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee_family__employee_id
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee_training__employee_id
+#: model:ir.ui.menu,name:hcm.menu_hcm_employee
 msgid "Employee"
 msgstr ""
 
@@ -353,10 +356,7 @@ msgid "Employee Training"
 msgstr ""
 
 #. module: hcm
-#: model:general.menu,menu_name:hcm.hcm_employee_menu
-#: model:ir.actions.act_window,name:hcm.employee_action
 #: model:ir.model.fields,field_description:hcm.field_hcm_position__employee_ids
-#: model:ir.ui.menu,name:hcm.menu_hcm_employee
 msgid "Employees"
 msgstr ""
 
@@ -720,8 +720,11 @@ msgid "Place of Birth"
 msgstr ""
 
 #. module: hcm
+#: model:general.menu,menu_name:hcm.hcm_position_menu
+#: model:ir.actions.act_window,name:hcm.position_action
 #: model:ir.model,name:hcm.model_hcm_position
 #: model:ir.model.fields,field_description:hcm.field_hcm_employee__position_id
+#: model:ir.ui.menu,name:hcm.menu_hcm_position
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Position"
 msgstr ""
@@ -736,13 +739,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:hcm.field_hcm_position__name
 #: model_terms:ir.ui.view,arch_db:hcm.position_view_form
 msgid "Position Name"
-msgstr ""
-
-#. module: hcm
-#: model:general.menu,menu_name:hcm.hcm_position_menu
-#: model:ir.actions.act_window,name:hcm.position_action
-#: model:ir.ui.menu,name:hcm.menu_hcm_position
-msgid "Positions"
 msgstr ""
 
 #. module: hcm
