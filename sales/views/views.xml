@@ -9,8 +9,6 @@
         <tree>
           <field name="price_condition_id"/>
           <field name="price_name"/>
-          <field name="product_ids" widget="many2many_tags"/>
-          <field name="customer_ids" widget="many2many_tags"/>
           <field name="date_start" string="Start Date"/>
           <field name="date_end" string="End Date"/>
         </tree>

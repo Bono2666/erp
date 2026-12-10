@@ -370,3 +370,13 @@ def test_form_requires_both_dates(logged_in_page, data, filled):
     page.locator("button[name='action_save']:visible").first.click()
     page.locator(".o_notification", has_text="Invalid fields").first.wait_for(timeout=TIMEOUT)
     assert not call_kw(data["session"], CONDITION, "search", args=[[("price_condition_id", "=", f"{PREFIX}-ui-{data['sfx']}")]])
+
+
+def test_list_stays_compact(logged_in_page, data):
+    page = logged_in_page
+    ref = call_kw(data["session"], "ir.model.data", "search_read",
+                  args=[[("module", "=", "sales"), ("name", "=", "price_condition_action")], ["res_id"]])
+    page.goto(f"{BASE_URL}/web#action={ref[0]['res_id']}&model={CONDITION}&view_type=list", timeout=TIMEOUT)
+    page.wait_for_selector("tr.o_data_row", timeout=TIMEOUT)
+    heads = [h.strip() for h in page.locator(".o_list_view thead th").all_inner_texts() if h.strip()]
+    assert heads == ["Price Condition ID", "Price Name", "Start Date", "End Date"]
