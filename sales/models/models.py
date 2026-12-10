@@ -414,11 +414,13 @@ class customer(models.Model):
     email = fields.Char(string="Email", required=True)
     website = fields.Char(string="Website")
     ship_to_ids = fields.One2many(
-        'sales.ship_to', 'customer_id', string="Ship To Addresses")
+        'sales.ship_to', 'customer_id', string="Ship To Addresses",
+        domain=[('is_main', '=', False)])
     sold_to_ids = fields.One2many(
         'sales.sold_to', 'customer_id', string="Sold To Addresses")
     bill_to_ids = fields.One2many(
-        'sales.bill_to', 'customer_id', string="Bill To Addresses")
+        'sales.bill_to', 'customer_id', string="Bill To Addresses",
+        domain=[('is_main', '=', False)])
     is_edit = fields.Boolean(default=False)
     partner_id = fields.Many2one(
         'res.partner', string="Related Partner", ondelete='cascade')
@@ -506,7 +508,37 @@ class customer(models.Model):
             partner = self.env['res.partner'].sudo().create(partner_vals)
             vals['partner_id'] = partner.id
 
-        return super(customer, self).create(vals_list)
+        records = super(customer, self).create(vals_list)
+        records._sync_main_addresses()
+        return records
+
+    # ============================================================
+    # MAIN ADDRESS AS SHIP TO / BILL TO
+    # ============================================================
+
+    _MAIN_ADDRESS_FIELDS = ('address', 'country', 'state', 'city', 'district', 'postal_code')
+
+    def _main_address(self, model):
+        """The 'sales.ship_to' / 'sales.bill_to' holding the customer's own address."""
+        return self.env[model].search(
+            [('customer_id', 'in', self.ids), ('is_main', '=', True)])
+
+    def _sync_main_addresses(self):
+        """Keep one ship to and one bill to per customer equal to its own address,
+        so that transactions can select it."""
+        for model, id_field, name_field in (
+                ('sales.ship_to', 'ship_id', 'ship_name'),
+                ('sales.bill_to', 'bill_id', 'bill_name')):
+            for record in self:
+                vals = {name: record[name].id if record._fields[name].relational else record[name]
+                        for name in self._MAIN_ADDRESS_FIELDS}
+                main = record._main_address(model)
+                if main:
+                    main.write(vals)
+                else:
+                    self.env[model].create({
+                        **vals, 'customer_id': record.id, 'is_main': True,
+                        id_field: 'MAIN', name_field: 'Main Address'})
 
     @api.depends('price_condition_line_ids.price_id')
     def _compute_price_condition_ids(self):
@@ -529,6 +561,9 @@ class customer(models.Model):
 
         # 1. Execute standard write
         res = super(customer, self).write(vals)
+
+        if any(name in vals for name in self._MAIN_ADDRESS_FIELDS):
+            self._sync_main_addresses()
 
         # --- UPDATE PARTNER ---
         # Siapkan data yang akan diupdate ke partner
@@ -618,9 +653,13 @@ class ship_to(models.Model):
     _name = 'sales.ship_to'
     _description = 'Ship To'
     _rec_name = 'ship_name'
+    _order = 'is_main desc, id'
 
     ship_id = fields.Char(string="Ship ID", readonly=True)
     ship_name = fields.Char(string="Ship To Name")
+    is_main = fields.Boolean(
+        string="Main Address", default=False, readonly=True,
+        help="Copy of the customer's own address, kept in sync with it.")
     customer_id = fields.Many2one(
         comodel_name='sales.customer', string='Customer', ondelete='cascade', index=True)
     address = fields.Text(string="Address")
@@ -753,9 +792,13 @@ class bill_to(models.Model):
     _name = 'sales.bill_to'
     _description = 'Bill To'
     _rec_name = 'bill_name'
+    _order = 'is_main desc, id'
 
     bill_id = fields.Char(string="Bill ID", readonly=True)
     bill_name = fields.Char(string="Bill To Name")
+    is_main = fields.Boolean(
+        string="Main Address", default=False, readonly=True,
+        help="Copy of the customer's own address, kept in sync with it.")
     customer_id = fields.Many2one(
         comodel_name='sales.customer', string='Customer', ondelete='cascade', index=True)
     address = fields.Text(string="Address")
@@ -1816,12 +1859,7 @@ class sales_order(models.Model):
         self.ensure_one()
 
         # Use selected Bill To address if available, otherwise use customer address
-        if self.bill_to_id:
-            bill = self.bill_to_id
-        elif self.customer_id.bill_to_ids:
-            bill = self.customer_id.bill_to_ids[0]
-        else:
-            bill = None
+        bill = self.bill_to_id or self.customer_id._main_address('sales.bill_to')[:1]
 
         if bill:
             parts = []
@@ -1916,14 +1954,9 @@ class sales_order(models.Model):
             self.sold_to_id = self.customer_id.sold_to_ids[0]
         else:
             self.sold_to_id = False
-        if self.customer_id and self.customer_id.ship_to_ids:
-            self.ship_to_id = self.customer_id.ship_to_ids[0]
-        else:
-            self.ship_to_id = False
-        if self.customer_id and self.customer_id.bill_to_ids:
-            self.bill_to_id = self.customer_id.bill_to_ids[0]
-        else:
-            self.bill_to_id = False
+        # The customer's own address is the default Ship To and Bill To
+        self.ship_to_id = self.customer_id._main_address('sales.ship_to')[:1]
+        self.bill_to_id = self.customer_id._main_address('sales.bill_to')[:1]
 
     @api.model
     def default_get(self, fields_list):
