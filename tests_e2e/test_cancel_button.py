@@ -85,6 +85,7 @@ def test_cancel_discards_changes(logged_in_page, session, model, reload_page):
     ("general", "country_action", "general.country", "country_name"),
     ("hcm", "position_action", "hcm.position", "name"),
     ("sales", "cust_type_action", "sales.cust_type", "type_name"),
+    ("sales", "customer_action", "sales.customer", "customer_name"),
 ])
 def test_cancel_new_record_saves_nothing(logged_in_page, session, module, action, model, field):
     """Cancel on a new record creates nothing and goes back to the list."""
