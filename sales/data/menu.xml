@@ -99,12 +99,6 @@
                 <field name="parent_menu">customer</field>
                 <field name="ui_menu_id" ref="sales.cust_category"/>
             </record>
-            <record id="cust_sub_category_menu" model="general.menu">
-                <field name="menu_id">cust_sub_category</field>
-                <field name="menu_name">Customer Sub Categories</field>
-                <field name="parent_menu">customer</field>
-                <field name="ui_menu_id" ref="sales.cust_sub_category"/>
-            </record>
             <record id="cust_type_menu" model="general.menu">
                 <field name="menu_id">cust_type</field>
                 <field name="menu_name">Customer Types</field>

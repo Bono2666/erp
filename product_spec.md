@@ -616,7 +616,7 @@ _escapeHtml(str) {
 | Model | Fields |
 |-------|--------|
 | `sales.cust_category` | `category_id` (auto-gen), `category_name`. **Blocked deletion** jika ada customer reference |
-| `sales.cust_sub_category` | `sub_category_id` (auto-gen), `sub_category_name`, `category_ref` → `cust_category` (hierarchy). **Blocked deletion** jika ada customer reference |
+| `sales.cust_sub_category` | `sub_category_id` (auto-gen), `sub_category_name`, `category_ref` → `cust_category` (hierarchy). Dikelola di form Customer Category (grid), tanpa menu sendiri. **Blocked deletion** jika ada customer reference |
 | `sales.cust_type` | `type_id` (auto-gen), `type_name` |
 | `sales.cust_area` | `area_id` (auto-gen), `area_name` |
 

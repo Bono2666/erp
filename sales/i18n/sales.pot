@@ -493,7 +493,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 #: model_terms:ir.ui.view,arch_db:sales.cust_area_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
@@ -548,7 +547,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 #: model_terms:ir.ui.view,arch_db:sales.cust_area_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
@@ -650,7 +648,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 #: model_terms:ir.ui.view,arch_db:sales.cust_area_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
@@ -886,11 +883,6 @@ msgstr ""
 #. module: sales
 #: model_terms:ir.actions.act_window,help:sales.cust_category_action
 msgid "Create your first Customer Category"
-msgstr ""
-
-#. module: sales
-#: model_terms:ir.actions.act_window,help:sales.cust_sub_category_action
-msgid "Create your first Customer Sub Category"
 msgstr ""
 
 #. module: sales
@@ -1168,10 +1160,9 @@ msgid "Customer Priority"
 msgstr ""
 
 #. module: sales
-#: model:general.menu,menu_name:sales.cust_sub_category_menu
-#: model:ir.actions.act_window,name:sales.cust_sub_category_action
 #: model:ir.model,name:sales.model_sales_cust_sub_category
-#: model:ir.ui.menu,name:sales.cust_sub_category
+#: model:ir.model.fields,field_description:sales.field_sales_cust_category__sub_category_ids
+#: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
 msgid "Customer Sub Categories"
 msgstr ""
 
@@ -1237,7 +1228,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 #: model_terms:ir.ui.view,arch_db:sales.cust_area_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
@@ -1521,7 +1511,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 #: model_terms:ir.ui.view,arch_db:sales.cust_area_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
@@ -3134,7 +3123,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sales.approval_matrix_form_view
 #: model_terms:ir.ui.view,arch_db:sales.cust_area_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 #: model_terms:ir.ui.view,arch_db:sales.cust_type_view_form
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
@@ -3336,13 +3324,11 @@ msgstr ""
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_sub_category__sub_category_id
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 msgid "Sub Category ID"
 msgstr ""
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_sub_category__sub_category_name
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
 msgid "Sub Category Name"
 msgstr ""
 
@@ -3936,11 +3922,6 @@ msgid "e.g. Please provide more details about the order..."
 msgstr ""
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
-msgid "e.g. Premium Retail"
-msgstr ""
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.product_type_view_form
 msgid "e.g. Raw Materials"
 msgstr ""
@@ -3948,11 +3929,6 @@ msgstr ""
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.cust_category_view_form
 msgid "e.g. Retail Customer"
-msgstr ""
-
-#. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.cust_sub_category_view_form
-msgid "e.g. SUBCAT-001"
 msgstr ""
 
 #. module: sales

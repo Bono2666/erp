@@ -234,6 +234,8 @@ class cust_category(models.Model):
 
     category_id = fields.Char(string="Category ID")
     category_name = fields.Char(string="Category Name")
+    sub_category_ids = fields.One2many(
+        'sales.cust_sub_category', 'category_ref', string='Customer Sub Categories')
     is_edit = fields.Boolean(default=False)
 
     def unlink(self):
@@ -281,7 +283,8 @@ class cust_sub_category(models.Model):
     _inherit = ['navigation.mixin']
     _description = 'Customer Sub Categories'
     _rec_name = 'sub_category_name'
-    _menu_code = 'cust_sub_category'
+    # Maintained inside the Customer Category form, so it follows its access
+    _menu_code = 'cust_category'
 
     sub_category_id = fields.Char(string="Sub Category ID", readonly=True)
     sub_category_name = fields.Char(string="Sub Category Name")
