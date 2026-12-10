@@ -468,7 +468,7 @@ A list of products (with price, discount and minimum quantity) agreed for a list
 | `product_ids` | Grid | Product, price, discount (%), minimum quantity |
 | `customer_ids` | Grid | Customers the condition applies to |
 
-A product can be agreed only once per customer at any time: the grids hide products and customers already paired in another condition with an overlapping period, and saving such a conflict is refused.
+A product can be agreed only once per customer at any time: the grids hide products and customers already paired in another condition with an overlapping period, and saving such a conflict is refused. Changing the validity period warns about conflicts immediately, and the period must end after it starts.
 
 Quotations and sales orders only offer the products of the conditions that are valid today for the customer. When several conditions list the same product, the newest one whose minimum quantity is reached wins.
 

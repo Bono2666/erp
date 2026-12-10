@@ -290,3 +290,55 @@ def test_existing_conflicts_can_be_fixed_step_by_step(data):
     call_kw(session, CONDITION, "write", args=[[cid], {"product_ids": [(2, rows[0])]}])
     with pytest.raises(Exception, match="already have a price"):
         call_kw(session, CONDITION, "write", args=[[cid], {"product_ids": [(0, 0, {"product_id": data["Open"]})]}])
+
+
+# --- Validity period ---
+
+def test_period_must_end_after_it_starts(data):
+    with pytest.raises(Exception, match="must end after it starts"):
+        _create_condition(data, "backwards", start=10, end=5)
+    cid = _create_condition(data, "period", start=5, end=10)
+    for vals in ({"date_end": _dt(4)}, {"date_start": _dt(11)}):
+        with pytest.raises(Exception, match="must end after it starts"):
+            call_kw(data["session"], CONDITION, "write", args=[[cid], vals])
+    call_kw(data["session"], CONDITION, "write", args=[[cid], {"date_end": False}])
+
+
+def test_changed_period_must_be_free_of_existing_conflicts(data):
+    session = data["session"]
+    cid = _create_condition(data, "legacy", ["Buyer"], start=1, end=20)
+    call_kw(session, "sales.price_condition_product", "create",
+            args=[{"price_id": cid, "product_id": data["Listed"]}])
+    with pytest.raises(Exception, match="already have a price"):
+        call_kw(session, CONDITION, "write", args=[[cid], {"date_end": _dt(25)}])
+    call_kw(session, CONDITION, "write", args=[[cid], {"date_start": _dt(40), "date_end": _dt(50)}])
+
+
+def test_form_warns_when_the_new_period_conflicts(logged_in_page, data):
+    page = logged_in_page
+    cid = _create_condition(data, "later", ["Buyer"], ["Future"], start=40, end=50)
+    _edit(page, cid)
+    start = page.locator("div[name='date_start'] input").nth(0)
+    start.fill((datetime.now() + timedelta(days=20)).strftime("%m/%d/%Y %H:%M:%S"))
+    start.press("Enter")
+    start.press("Tab")
+    dialog = page.locator(".modal", has_text="Invalid validity period")
+    dialog.wait_for(timeout=TIMEOUT)
+    text = dialog.inner_text()
+    assert f"{PREFIX} Future" in text and f"{PREFIX}-future-{data['sfx']}" in text, text
+    dialog.locator(".modal-footer button").first.click()
+    page.locator("button[name='action_save']:visible").first.click()
+    page.locator(".modal, .o_notification", has_text="already have a price").first.wait_for(timeout=TIMEOUT)
+    stored = call_kw(data["session"], CONDITION, "read", args=[[cid], ["date_start"]])[0]["date_start"]
+    assert stored[:10] == _dt(40)[:10]
+
+
+def test_form_does_not_warn_when_the_new_period_is_free(logged_in_page, data):
+    page = logged_in_page
+    _edit(page, _create_condition(data, "later", ["Buyer"], ["Future"], start=40, end=50))
+    start = page.locator("div[name='date_start'] input").nth(0)
+    start.fill((datetime.now() + timedelta(days=35)).strftime("%m/%d/%Y %H:%M:%S"))
+    start.press("Enter")
+    start.press("Tab")
+    page.wait_for_timeout(2500)
+    assert page.locator(".modal").count() == 0

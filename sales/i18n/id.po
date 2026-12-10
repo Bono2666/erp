@@ -3982,3 +3982,17 @@ msgid ""
 "These products already have a price for the same customer in another price condition with an overlapping validity period:\n"
 "%s"
 msgstr "Produk berikut sudah diatur untuk customer yang sama di kondisi harga lain dengan masa berlaku yang bertumpuk:\n%s"
+
+#. module: sales
+#. odoo-python
+#: code:addons/sales/models/models.py:0
+#, python-format
+msgid "Invalid validity period"
+msgstr "Masa berlaku tidak valid"
+
+#. module: sales
+#. odoo-python
+#: code:addons/sales/models/models.py:0
+#, python-format
+msgid "The validity period must end after it starts."
+msgstr "Tanggal akhir masa berlaku harus setelah tanggal mulai."

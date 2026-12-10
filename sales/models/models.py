@@ -1085,20 +1085,18 @@ class price_condition(models.Model):
 
     def _get_conflicts(self):
         """{(condition, other condition, product, customer)} agreed twice."""
-        return {
-            (record, other, product, customer)
-            for record in self
-            for other in record._get_overlapping_conditions()
-            for product in record.product_ids.product_id & other.product_ids.product_id
-            for customer in record.customer_ids.customer_id & other.customer_ids.customer_id
-        }
+        conflicts = set()
+        for record in self:
+            products = record.product_ids.product_id._origin
+            customers = record.customer_ids.customer_id._origin
+            for other in record._get_overlapping_conditions():
+                conflicts.update(
+                    (record, other, product, customer)
+                    for product in products & other.product_ids.product_id
+                    for customer in customers & other.customer_ids.customer_id)
+        return conflicts
 
-    def _check_conflicts(self, known=frozenset()):
-        """Refuse new conflicts; `known` ones may stay so they can be fixed
-        one at a time."""
-        conflicts = self._get_conflicts() - known
-        if not conflicts:
-            return
+    def _conflicts_message(self, conflicts):
         lines = set()
         for _record, other, product, customer in conflicts:  # _() needs self: no comprehension
             lines.add(_("%(product)s for %(customer)s (in %(condition)s)",
@@ -1106,10 +1104,36 @@ class price_condition(models.Model):
                         condition=other.price_condition_id))
         lines = sorted(lines)
         more = ["..."] if len(lines) > 10 else []
-        raise ValidationError(_(
+        return _(
             "These products already have a price for the same customer in another "
             "price condition with an overlapping validity period:\n%s",
-            "\n".join(["- " + line for line in lines[:10]] + more)))
+            "\n".join(["- " + line for line in lines[:10]] + more))
+
+    def _check_conflicts(self, known=frozenset()):
+        """Refuse new conflicts; `known` ones may stay so they can be fixed
+        one at a time."""
+        conflicts = self._get_conflicts() - known
+        if conflicts:
+            raise ValidationError(self._conflicts_message(conflicts))
+
+    @api.constrains('date_start', 'date_end')
+    def _check_period(self):
+        for record in self:
+            if record.date_start and record.date_end and record.date_end <= record.date_start:
+                raise ValidationError(_("The validity period must end after it starts."))
+
+    @api.onchange('date_start', 'date_end')
+    def _onchange_period(self):
+        """Tell right away what saving would refuse."""
+        message = False
+        if self.date_start and self.date_end and self.date_end <= self.date_start:
+            message = _("The validity period must end after it starts.")
+        else:
+            conflicts = self._get_conflicts()
+            if conflicts:
+                message = self._conflicts_message(conflicts)
+        if message:
+            return {'warning': {'title': _("Invalid validity period"), 'message': message}}
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -1120,7 +1144,8 @@ class price_condition(models.Model):
     def write(self, vals):
         if not {'date_start', 'date_end', 'product_ids', 'customer_ids'} & set(vals):
             return super().write(vals)
-        known = self._get_conflicts()
+        # A new period must be free of conflicts altogether
+        known = set() if {'date_start', 'date_end'} & set(vals) else self._get_conflicts()
         res = super().write(vals)
         self._check_conflicts(known)
         return res
