@@ -3967,11 +3967,13 @@ msgstr "Sales Approval"
 #. module: sales
 #: model:ir.model.fields,help:sales.field_sales_bill_to__is_main
 #: model:ir.model.fields,help:sales.field_sales_ship_to__is_main
+#: model:ir.model.fields,help:sales.field_sales_sold_to__is_main
 msgid "Copy of the customer's own address, kept in sync with it."
 msgstr "Salinan alamat pelanggan sendiri, selalu disamakan dengannya."
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_bill_to__is_main
 #: model:ir.model.fields,field_description:sales.field_sales_ship_to__is_main
+#: model:ir.model.fields,field_description:sales.field_sales_sold_to__is_main
 msgid "Main Address"
 msgstr "Alamat Utama"

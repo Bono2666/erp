@@ -417,7 +417,8 @@ class customer(models.Model):
         'sales.ship_to', 'customer_id', string="Ship To Addresses",
         domain=[('is_main', '=', False)])
     sold_to_ids = fields.One2many(
-        'sales.sold_to', 'customer_id', string="Sold To Addresses")
+        'sales.sold_to', 'customer_id', string="Sold To Addresses",
+        domain=[('is_main', '=', False)])
     bill_to_ids = fields.One2many(
         'sales.bill_to', 'customer_id', string="Bill To Addresses",
         domain=[('is_main', '=', False)])
@@ -513,20 +514,21 @@ class customer(models.Model):
         return records
 
     # ============================================================
-    # MAIN ADDRESS AS SHIP TO / BILL TO
+    # MAIN ADDRESS AS SOLD TO / SHIP TO / BILL TO
     # ============================================================
 
     _MAIN_ADDRESS_FIELDS = ('address', 'country', 'state', 'city', 'district', 'postal_code')
 
     def _main_address(self, model):
-        """The 'sales.ship_to' / 'sales.bill_to' holding the customer's own address."""
+        """The sold to, ship to or bill to (model) holding the customer's own address."""
         return self.env[model].search(
             [('customer_id', 'in', self.ids), ('is_main', '=', True)])
 
     def _sync_main_addresses(self):
-        """Keep one ship to and one bill to per customer equal to its own address,
+        """Keep one sold to, ship to and bill to per customer equal to its own address,
         so that transactions can select it."""
         for model, id_field, name_field in (
+                ('sales.sold_to', 'sold_id', 'sold_name'),
                 ('sales.ship_to', 'ship_id', 'ship_name'),
                 ('sales.bill_to', 'bill_id', 'bill_name')):
             for record in self:
@@ -728,9 +730,13 @@ class sold_to(models.Model):
     _name = 'sales.sold_to'
     _description = 'Sold To'
     _rec_name = 'sold_name'
+    _order = 'is_main desc, id'
 
     sold_id = fields.Char(string="Sold ID", readonly=True)
     sold_name = fields.Char(string="Sold To Name")
+    is_main = fields.Boolean(
+        string="Main Address", default=False, readonly=True,
+        help="Copy of the customer's own address, kept in sync with it.")
     customer_id = fields.Many2one(
         comodel_name='sales.customer', string='Customer', ondelete='cascade', index=True)
     address = fields.Text(string="Address")
@@ -1950,11 +1956,8 @@ class sales_order(models.Model):
 
     @api.onchange('customer_id')
     def _onchange_customer_id_sold_to(self):
-        if self.customer_id and self.customer_id.sold_to_ids:
-            self.sold_to_id = self.customer_id.sold_to_ids[0]
-        else:
-            self.sold_to_id = False
-        # The customer's own address is the default Ship To and Bill To
+        # The customer's own address is the default Sold To, Ship To and Bill To
+        self.sold_to_id = self.customer_id._main_address('sales.sold_to')[:1]
         self.ship_to_id = self.customer_id._main_address('sales.ship_to')[:1]
         self.bill_to_id = self.customer_id._main_address('sales.bill_to')[:1]
 
