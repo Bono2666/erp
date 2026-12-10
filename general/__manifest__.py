@@ -40,6 +40,7 @@ General Master Table
         'web.assets_backend': [
             'general/static/src/css/splash_screen.css',
             'general/static/src/js/splash_screen.js',
+            'general/static/src/js/cancel_button.js',
             'general/static/src/xml/splash_screen.xml',
         ],
     },

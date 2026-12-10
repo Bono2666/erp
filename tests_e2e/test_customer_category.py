@@ -63,7 +63,7 @@ def _save(page):
 
 
 def _cancel(page):
-    page.locator("button:visible", has_text="Cancel").first.click()
+    page.locator(".o_form_view button:visible", has_text="Cancel").first.click()
     page.wait_for_timeout(3000)
 
 
