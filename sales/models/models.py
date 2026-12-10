@@ -401,14 +401,12 @@ class customer(models.Model):
         comodel_name='sales.cust_type', string='Customer Type', ondelete='set null', index=True)
     cust_area = fields.Many2one(
         comodel_name='sales.cust_area', string='Customer Area', ondelete='set null', index=True)
+    price_condition_line_ids = fields.One2many(
+        'sales.price_condition_customer', 'customer_id')
     price_condition_ids = fields.Many2many(
-        'sales.price_condition',
-        'customer_price_condition_rel',  # Table name
-        'customer_id',
-        'price_id',
-        string="Price Condition",
-        domain=[('customer_applied_on', '=', 'customer')]
-    )
+        'sales.price_condition', string="Price Condition",
+        compute='_compute_price_condition_ids',
+        inverse='_inverse_price_condition_ids')
     payment_terms = fields.Many2one(
         comodel_name='sales.payment_terms', string='Payment Terms', ondelete='set null', index=True, domain="[('account_type', '=', 'Customer')]")
     contact_name = fields.Char(string="Contact Name")
@@ -508,76 +506,27 @@ class customer(models.Model):
             partner = self.env['res.partner'].sudo().create(partner_vals)
             vals['partner_id'] = partner.id
 
-        records = super(customer, self).create(vals_list)
-        for record in records:
-            record._resync_price_conditions()
+        return super(customer, self).create(vals_list)
 
-        # Sync: bila di create user memilih Price Condition(s), tambahkan
-        # customer ini ke tabel sales.price_condition_customer hanya untuk PC type Specific Customers
-        for record in records:
-            for pc in record.price_condition_ids.filtered(lambda p: p.customer_applied_on == 'customer'):
-                if not self.env['sales.price_condition_customer'].search(
-                        [('price_id', '=', pc.id), ('customer_id', '=', record.id)], limit=1):
-                    self.env['sales.price_condition_customer'].create(
-                        {'price_id': pc.id, 'customer_id': record.id})
+    @api.depends('price_condition_line_ids.price_id')
+    def _compute_price_condition_ids(self):
+        for record in self:
+            record.price_condition_ids = record.price_condition_line_ids.price_id
 
-        return records
-
-    # --- price_condition_ids sync helpers ---
-
-    def _parse_m2m_commands(self, commands, current_ids):
-        """Untuk Mimic Many2many commands (6,0,ids)/(4,id)/(3,id)/(5)/(0,0,vals)."""
-        res = set(current_ids)
-        if not commands:
-            return set()
-        for cmd in commands:
-            op = cmd[0]
-            if op == 6:
-                res = set(cmd[2] or [])
-            elif op == 4:
-                res.add(cmd[1])
-            elif op == 3:
-                res.discard(cmd[1])
-            elif op == 5:
-                res = set()
-            elif op == 0:
-                continue
-        return res
-
-    def _sync_customer_to_price_condition_specific(self, new_ids_by_customer, old_ids_by_customer):
-        """Sinkronkan delta Many2many price_condition_ids -> sales.price_condition_customer."""
-        PCC = self.env['sales.price_condition_customer']
-        for customer in self:
-            old_ids = old_ids_by_customer.get(customer.id, set())
-            new_ids = new_ids_by_customer.get(customer.id, set())
-            added_ids = new_ids - old_ids
-            removed_ids = old_ids - new_ids
-            if not (added_ids or removed_ids):
-                continue
-
-            pcs = self.env['sales.price_condition'].browse(list(added_ids | removed_ids))
-            only_specific = pcs.filtered(lambda p: p.customer_applied_on == 'customer')
-            added = only_specific.filtered(lambda p: p.id in added_ids)
-            removed = only_specific.filtered(lambda p: p.id in removed_ids)
-
-            for pc in added:
-                if not PCC.search([('price_id', '=', pc.id), ('customer_id', '=', customer.id)], limit=1):
-                    PCC.create({'price_id': pc.id, 'customer_id': customer.id})
-            if removed:
-                PCC.search([
-                    ('price_id', 'in', removed.ids),
-                    ('customer_id', '=', customer.id)
-                ]).unlink()
+    def _inverse_price_condition_ids(self):
+        """Add/remove this customer in the customer grid of the conditions."""
+        for record in self:
+            wanted = record.price_condition_ids
+            lines = record.price_condition_line_ids
+            missing = wanted - lines.price_id
+            lines.filtered(lambda l: l.price_id not in wanted).unlink()
+            self.env['sales.price_condition_customer'].create([
+                {'price_id': condition.id, 'customer_id': record.id}
+                for condition in missing])
 
     def write(self, vals):
         if self.env.context.get('_address_cascade'):
             return super(customer, self).write(vals)
-
-        # --- Capture pre-write price_condition_ids per customer for bidirectional sync ---
-        _old_pc_ids_by_cust = {}
-        if 'price_condition_ids' in vals and not self.env.context.get('_price_condition_syncing'):
-            for rec in self:
-                _old_pc_ids_by_cust[rec.id] = set(rec.price_condition_ids.ids)
 
         # 1. Execute standard write
         res = super(customer, self).write(vals)
@@ -635,17 +584,6 @@ class customer(models.Model):
                 if rec.partner_id:
                     rec.partner_id.sudo().write(partner_vals)
 
-        # 2. Trigger re-sync price condition
-        if 'cust_category' in vals:
-            self = self.with_context(_price_condition_syncing=True)
-            for rec in self:
-                rec._resync_price_conditions()
-
-        # --- Bidirectional sync: price_condition_ids → sales.price_condition_customer ---
-        if 'price_condition_ids' in vals and not self.env.context.get('_price_condition_syncing'):
-            new_pc_ids_by_cust = {rec.id: set(rec.price_condition_ids.ids) for rec in self}
-            self.with_context(_price_condition_syncing=True)._sync_customer_to_price_condition_specific(new_pc_ids_by_cust, _old_pc_ids_by_cust)
-
         return res
 
     def unlink(self):
@@ -661,29 +599,6 @@ class customer(models.Model):
             partners_to_delete.sudo().unlink()
 
         return res
-
-    def _resync_price_conditions(self):
-        """Finds all applicable price conditions for this specific customer"""
-        self.ensure_one()
-        now = fields.Datetime.now()
-
-        # Define the domain to find matching conditions
-        domain = [
-            '|', ('date_start', '=', False), ('date_start', '<=', now),
-            '|', ('date_end', '=', False), ('date_end', '>=', now),
-            '|',
-            ('customer_applied_on', '=', 'all'),
-            '|',
-            '&', ('customer_applied_on', '=', 'category'),
-            ('customer_category_ids', 'in', self.cust_category.ids),
-            '&', ('customer_applied_on', '=', 'customer'),
-            ('customer_ids.customer_id', '=', self.id)
-        ]
-
-        matching_conditions = self.env['sales.price_condition'].search(domain)
-
-        # Command (6, 0, [IDs]) replaces the existing M2M links with the new list
-        self.write({'price_condition_ids': [(6, 0, matching_conditions.ids)]})
 
 
 class SalesCustomer(models.Model):
@@ -1113,46 +1028,24 @@ class bom_line(models.Model):
 
 
 class price_condition(models.Model):
+    """Prices agreed for a list of products and customers during a period.
+
+    Sales orders only offer the products listed in the conditions that are
+    valid today and list the order's customer (see sales_order).
+    """
     _name = 'sales.price_condition'
     _inherit = ['navigation.mixin']
     _description = 'Price Conditions'
     _rec_name = 'price_name'
     _menu_code = 'price_condition'
-    _order = 'customer_priority asc, product_priority asc, id desc'
+    _order = 'id desc'
 
     price_condition_id = fields.Char(string="Price Condition ID", required=True)
     price_name = fields.Char(string="Price Name")
     date_start = fields.Datetime(string="Validity")
     date_end = fields.Datetime(string="Expiry Date")
-    min_quantity = fields.Integer(string="Min. Quantity", default=1)
-    compute_price = fields.Selection([
-        ('fixed', 'Fixed Price'),
-        ('discount', 'Discount')
-    ], string="Computation", default='fixed')
-    fixed_price = fields.Float(string="Fixed Price", digits=(16, 0))
-    percent_price = fields.Float(string="Discount")
-    price = fields.Char(
-        string="Price", compute='_compute_price', store=False)
-    applied_on = fields.Selection([
-        ('all', 'All Products'),
-        ('category', 'Product Category'),
-        ('product', 'Specific Products')
-    ], string="Apply On", default='all')
-    product_category_ids = fields.Many2many(
-        'sales.product_category', string="Product Categories")
     product_ids = fields.One2many(
         'sales.price_condition_product', 'price_id', string="Product")
-    product_priority = fields.Integer(
-        compute="_compute_product_priority", store=True)
-    customer_applied_on = fields.Selection([
-        ('all', 'All Customers'),
-        ('category', 'Customer Category'),
-        ('customer', 'Specific Customers')
-    ], string="Apply On", default='all')
-    customer_category_ids = fields.Many2many(
-        'sales.cust_category', string='Customer Categories')
-    customer_priority = fields.Integer(
-        compute="_compute_customer_priority", store=True)
     customer_ids = fields.One2many(
         'sales.price_condition_customer', 'price_id', string="Customers")
     is_edit = fields.Boolean(default=False)
@@ -1162,101 +1055,58 @@ class price_condition(models.Model):
          'Price Condition ID must be unique! A condition with this ID already exists.'),
     ]
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        records = super(price_condition, self).create(vals_list)
-        for record in records:
-            record._sync_to_customers()
-        return records
+    @api.model
+    def _get_customer_rules(self, customer):
+        """Product rows of every condition valid now for this customer.
 
-    def write(self, vals):
-        res = super(price_condition, self).write(vals)
-        # Trigger sync if rules change
-        trigger_fields = ['customer_applied_on',
-                          'customer_category_ids', 'customer_ids']
-        if any(f in vals for f in trigger_fields):
-            for record in self:
-                record._sync_to_customers()
-        return res
-
-    def _sync_to_customers(self):
-        """ Push this Price Condition ID to the relevant customers """
-        self.ensure_one()
-
-        # 1. REMOVE this condition from ALL customers first (as requested)
-        # Using a direct SQL query is faster for mass clearing if the DB is large
-        self.env.cr.execute(
-            "DELETE FROM customer_price_condition_rel WHERE price_id = %s", (self.id,))
-        self.invalidate_recordset()  # Clear cache after SQL
-
-        # 2. Identify target customers
-        target_customers = self.env['sales.customer']
-
-        if self.customer_applied_on == 'all':
-            target_customers = self.env['sales.customer'].search([])
-
-        elif self.customer_applied_on == 'category' and self.customer_category_ids:
-            target_customers = self.env['sales.customer'].search([
-                ('cust_category', 'in', self.customer_category_ids.ids)
-            ])
-
-        elif self.customer_applied_on == 'customer':
-            # Take IDs from the One2many table 'customer_ids'
-            target_ids = self.customer_ids.mapped('customer_id.id')
-            target_customers = self.env['sales.customer'].browse(target_ids)
-
-        # 3. ADD this Price Condition to the found customers
-        if target_customers:
-            # (4, ID) is the Odoo command to add a link in Many2many without deleting existing ones
-            target_customers.write({'price_condition_ids': [(4, self.id)]})
-
-    @api.depends('compute_price', 'fixed_price', 'percent_price')
-    def _compute_price(self):
-        for record in self:
-            if record.compute_price == 'fixed':
-                record.price = f"{record.fixed_price:,.0f}"
-            elif record.compute_price == 'discount':
-                record.price = f"{record.percent_price:,.0f} % Discount"
-
-    @api.depends('applied_on')
-    def _compute_product_priority(self):
-        for record in self:
-            if record.applied_on == 'all':
-                record.product_priority = 3
-            elif record.applied_on == 'category':
-                record.product_priority = 2
-            elif record.applied_on == 'product':
-                record.product_priority = 1
-
-    @api.depends('customer_applied_on')
-    def _compute_customer_priority(self):
-        for record in self:
-            if record.customer_applied_on == 'all':
-                record.customer_priority = 3
-            elif record.customer_applied_on == 'category':
-                record.customer_priority = 2
-            elif record.customer_applied_on == 'customer':
-                record.customer_priority = 1
+        Ordered by precedence: newest condition first, then the highest
+        minimum quantity (so quantity tiers resolve to the best match).
+        """
+        now = fields.Datetime.now()
+        conditions = self.search([
+            ('customer_ids.customer_id', '=', customer.id),
+            '|', ('date_start', '=', False), ('date_start', '<=', now),
+            '|', ('date_end', '=', False), ('date_end', '>=', now),
+        ]) if customer else self
+        return conditions.product_ids.sorted(
+            lambda rule: (-rule.price_id.id, -rule.min_quantity))
 
 
 class price_condition_product(models.Model):
     _name = 'sales.price_condition_product'
     _description = 'Price Condition - Product'
+    _rec_name = 'product_id'
 
     price_id = fields.Many2one(
         comodel_name='sales.price_condition', string='Price Condition', ondelete='cascade', index=True)
     product_id = fields.Many2one(
-        comodel_name='sales.products', string='Product', ondelete='set null', index=True)
+        comodel_name='sales.products', string='Product', ondelete='cascade', index=True, required=True,
+        domain=[('sales_ok', '=', True)])
+    price = fields.Float(string="Price", digits=(16, 0))
+    discount = fields.Float(string="Disc.%", default=0.0)
+    min_quantity = fields.Integer(string="Min. Quantity", default=1)
+
+    _sql_constraints = [
+        ('price_product_quantity_uniq', 'unique(price_id, product_id, min_quantity)',
+         'The same product and minimum quantity can only be listed once in a price condition.'),
+        ('discount_range', 'CHECK(discount >= 0 AND discount <= 100)',
+         'The discount must be between 0 and 100%.'),
+    ]
+
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        self.price = self.product_id.base_price
 
 
 class price_condition_customer(models.Model):
     _name = 'sales.price_condition_customer'
     _description = 'Price Condition - Customer'
+    _rec_name = 'customer_id'
 
     price_id = fields.Many2one(
         comodel_name='sales.price_condition', string='Price Condition', ondelete='cascade', index=True)
     customer_id = fields.Many2one(
-        comodel_name='sales.customer', string='Customer', ondelete='set null', index=True)
+        comodel_name='sales.customer', string='Customer', ondelete='cascade', index=True, required=True)
 
     _sql_constraints = [
         ('price_customer_uniq', 'unique(price_id, customer_id)',
@@ -1420,6 +1270,10 @@ class sales_order(models.Model):
         string="Expected Date", default=fields.Date.add(fields.Date.today(), days=7), readonly=True)
     order_line_ids = fields.One2many(
         'sales.sales_order_line', 'sales_order_id', string='Order Lines')
+    allowed_product_ids = fields.Many2many(
+        'sales.products', string='Allowed Products',
+        compute='_compute_allowed_product_ids',
+        help='Products listed in the price conditions valid today for the customer.')
     total_amount_untaxed = fields.Float(
         string="Untaxed Total", compute='_compute_total_amount', store=True, digits=(16, 0))
     total_tax = fields.Float(
@@ -1940,6 +1794,13 @@ class sales_order(models.Model):
                 fixed_amount=fixed_amount,
             )
         )
+
+    @api.depends('customer_id')
+    def _compute_allowed_product_ids(self):
+        Condition = self.env['sales.price_condition']
+        for record in self:
+            rules = Condition._get_customer_rules(record.customer_id._origin)
+            record.allowed_product_ids = rules.product_id.filtered('sales_ok')
 
     @api.onchange('customer_id')
     def _onchange_customer_id_payment_terms(self):
@@ -2688,6 +2549,16 @@ class sales_order_line(models.Model):
         demand = self._total_qty_this_order_for_product(self.product_id)
         self.info = "Indent" if demand > free else ""
 
+    def _get_price_rules(self):
+        """Valid price condition rows for this line's customer and product."""
+        rules = self.env['sales.price_condition']._get_customer_rules(
+            self.sales_order_id.customer_id._origin)
+        return rules.filtered(lambda r: r.product_id == self.product_id._origin)
+
+    def _match_price_rule(self, rules):
+        """First rule whose minimum quantity is reached (may be empty)."""
+        return rules.filtered(lambda r: r.min_quantity <= self.quantity)[:1]
+
     @api.onchange('product_id')
     def _onchange_product_id_price_condition(self):
         if not self.product_id:
@@ -2695,67 +2566,10 @@ class sales_order_line(models.Model):
 
         self._set_indent_from_availability()
 
-        self.unit_price = self.product_id.base_price
-
-        if not self.sales_order_id.customer_id:
-            self.discount = 0.0
-            self.base_discount = 0.0
-            return
-
-        now = fields.Datetime.now()
-        customer = self.sales_order_id.customer_id
-        product = self.product_id
-
-        domain = [
-            '|',
-            ('date_start', '=', False),
-            '&',
-            ('date_start', '<=', now),
-            ('date_end', '>=', now),
-            '|', '|',
-            ('customer_applied_on', '=', 'all'),
-            ('customer_category_ids', 'in', [customer.cust_category.id]),
-            ('customer_ids.customer_id', '=', customer.id),
-            ('min_quantity', '<=', self.quantity)
-        ]
-
-        # Urutkan berdasarkan ID desc agar mengambil settingan terbaru jika ada double
-        conditions = self.env['sales.price_condition'].search(
-            domain, order='customer_priority asc, product_priority asc, id desc')
-
-        self.unit_price = product.base_price
-        self.discount = 0.0
-        self.base_discount = 0.0
-
-        for condition in conditions:
-            apply_price = False
-
-            # 2. Cek apakah produk ini termasuk dalam kondisi
-            if condition.applied_on == 'all':
-                apply_price = True
-            elif condition.applied_on == 'category' and product.product_category in condition.product_category_ids:
-                apply_price = True
-            elif condition.applied_on == 'product':
-                # Cek di child table price_condition_product
-                product_line = condition.product_ids.filtered(
-                    lambda l: l.product_id == product)
-                if product_line:
-                    apply_price = True
-
-            # 3. Jika cocok, terapkan harga/diskon
-            if apply_price:
-                if condition.compute_price == 'fixed':
-                    self.unit_price = condition.fixed_price
-                    self.discount = 0.0
-                    self.base_discount = 0.0
-
-                elif condition.compute_price == 'discount':
-                    self.unit_price = product.base_price
-                    self.discount = condition.percent_price
-                    self.base_discount = condition.percent_price
-
-                # Berhenti di condition pertama yang paling cocok (paling baru)
-                break
+        rule = self._match_price_rule(self._get_price_rules())
+        self.unit_price = rule.price or self.product_id.base_price
+        self.discount = rule.discount
+        self.base_discount = rule.discount
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -2777,63 +2591,21 @@ class sales_order_line(models.Model):
 
     @api.onchange('quantity')
     def _onchange_quantity(self):
-        if not self.product_id or not self.sales_order_id or not self.sales_order_id.customer_id:
-            self._set_indent_from_availability()
+        self._set_indent_from_availability()
+        if not self.product_id:
             return
 
-        self._set_indent_from_availability()
+        rules = self._get_price_rules()
+        if not rules:
+            # No condition covers this product (any more): keep the agreed price
+            return
 
-        now = fields.Datetime.now()
-        customer = self.sales_order_id.customer_id
-        product = self.product_id
-
-        domain = [
-            '|',
-            ('date_start', '=', False),
-            '&',
-            ('date_start', '<=', now),
-            ('date_end', '>=', now),
-            '|', '|',
-            ('customer_applied_on', '=', 'all'),
-            ('customer_category_ids', 'in', [customer.cust_category.id]),
-            ('customer_ids.customer_id', '=', customer.id),
-            ('min_quantity', '<=', self.quantity)
-        ]
-
-        # Urutkan berdasarkan ID desc agar mengambil settingan terbaru jika ada double
-        conditions = self.env['sales.price_condition'].search(
-            domain, order='customer_priority asc, product_priority asc, id desc')
-
-        self.base_discount = 0.0
-
-        for condition in conditions:
-            apply_price = False
-
-            # 2. Cek apakah produk ini termasuk dalam kondisi
-            if condition.applied_on == 'all':
-                apply_price = True
-            elif condition.applied_on == 'category' and product.product_category in condition.product_category_ids:
-                apply_price = True
-            elif condition.applied_on == 'product':
-                # Cek di child table price_condition_product
-                product_line = condition.product_ids.filtered(
-                    lambda l: l.product_id == product)
-                if product_line:
-                    apply_price = True
-
-            # 3. Jika cocok, terapkan harga/diskon
-            if apply_price:
-                if condition.compute_price == 'fixed':
-                    self.unit_price = condition.fixed_price
-                    self.base_discount = 0.0
-
-                elif condition.compute_price == 'discount':
-                    self.unit_price = product.base_price
-                    self.discount = condition.percent_price if condition.percent_price > self.discount else self.discount
-                    self.base_discount = condition.percent_price
-
-                # Berhenti di condition pertama yang paling cocok (paling baru)
-                break
+        rule = self._match_price_rule(rules)
+        self.unit_price = rule.price or self.product_id.base_price
+        # A discount typed by the user stays; otherwise follow the condition
+        if self.discount == self.base_discount or self.discount < rule.discount:
+            self.discount = rule.discount
+        self.base_discount = rule.discount
 
 
 class taxes(models.Model):

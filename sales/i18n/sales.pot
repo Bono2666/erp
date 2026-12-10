@@ -147,11 +147,6 @@ msgid ""
 msgstr ""
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "<span>%</span>"
-msgstr ""
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.report_sales_invoice_template
 msgid "<span>, </span>"
 msgstr ""
@@ -308,16 +303,6 @@ msgid "Address Display"
 msgstr ""
 
 #. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__customer_applied_on__all
-msgid "All Customers"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__applied_on__all
-msgid "All Products"
-msgstr ""
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_approval_matrix__approve
 msgid "Allow Approve"
 msgstr ""
@@ -384,11 +369,6 @@ msgid ""
 msgstr ""
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_tree
-msgid "Applicable On"
-msgstr ""
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
 msgid "Apply"
 msgstr ""
@@ -396,12 +376,6 @@ msgstr ""
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
 msgid "Apply Discount"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__applied_on
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_applied_on
-msgid "Apply On"
 msgstr ""
 
 #. module: sales
@@ -766,16 +740,6 @@ msgid "Components"
 msgstr ""
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__compute_price
-msgid "Computation"
-msgstr ""
-
-#. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "Conditions"
-msgstr ""
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
 #: model_terms:ir.ui.view,arch_db:sales.sales_invoice_form_view
 #: model_terms:ir.ui.view,arch_db:sales.sales_payment_form_view
@@ -1125,7 +1089,6 @@ msgstr ""
 #: model:general.menu,menu_name:sales.cust_category_menu
 #: model:ir.actions.act_window,name:sales.cust_category_action
 #: model:ir.model,name:sales.model_sales_cust_category
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_category_ids
 #: model:ir.ui.menu,name:sales.cust_category
 msgid "Customer Categories"
 msgstr ""
@@ -1133,7 +1096,6 @@ msgstr ""
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_sub_category__category_ref
 #: model:ir.model.fields,field_description:sales.field_sales_customer__cust_category
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__customer_applied_on__category
 msgid "Customer Category"
 msgstr ""
 
@@ -1152,11 +1114,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_customer__customer_name
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 msgid "Customer Name"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_priority
-msgid "Customer Priority"
 msgstr ""
 
 #. module: sales
@@ -1199,7 +1156,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_ids
 #: model:ir.ui.menu,name:sales.customer_customer_menu
 #: model:ir.ui.menu,name:sales.customer_menu
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_tree
 msgid "Customers"
 msgstr ""
 
@@ -1295,14 +1251,13 @@ msgid "Description"
 msgstr ""
 
 #. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__discount
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order_line__discount
 msgid "Disc.%"
 msgstr ""
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_discount_wizard__discount_percentage
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__percent_price
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__compute_price__discount
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
 msgid "Discount"
@@ -1595,12 +1550,6 @@ msgstr ""
 #. module: sales
 #: model:ir.model.fields.selection,name:sales.selection__sales_sales_approval_matrix__approved_as__finalizer
 msgid "Finalizer"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__fixed_price
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__compute_price__fixed
-msgid "Fixed Price"
 msgstr ""
 
 #. module: sales
@@ -2030,7 +1979,7 @@ msgid "Messages"
 msgstr ""
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__min_quantity
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__min_quantity
 msgid "Min. Quantity"
 msgstr ""
 
@@ -2559,14 +2508,9 @@ msgid "Previous Payments"
 msgstr ""
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__price
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__price
 #: model:ir.model.fields,field_description:sales.field_sales_products__price
 msgid "Price"
-msgstr ""
-
-#. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "Price Computation"
 msgstr ""
 
 #. module: sales
@@ -2614,11 +2558,6 @@ msgid "Price Name"
 msgstr ""
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "Price Rules"
-msgstr ""
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.products_kanban
 msgid "Price:"
 msgstr ""
@@ -2646,14 +2585,12 @@ msgstr ""
 #: model:general.menu,menu_name:sales.product_category_menu
 #: model:ir.actions.act_window,name:sales.product_category_action
 #: model:ir.model,name:sales.model_sales_product_category
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__product_category_ids
 #: model:ir.ui.menu,name:sales.product_category_menu_act
 msgid "Product Categories"
 msgstr ""
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_category
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__applied_on__category
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Product Category"
 msgstr ""
@@ -2678,11 +2615,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_name
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Product Name"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__product_priority
-msgid "Product Priority"
 msgstr ""
 
 #. module: sales
@@ -3267,16 +3199,6 @@ msgstr ""
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_invoice_line__source_subtotal
 msgid "Source Untaxed Amount"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__customer_applied_on__customer
-msgid "Specific Customers"
-msgstr ""
-
-#. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__applied_on__product
-msgid "Specific Products"
 msgstr ""
 
 #. module: sales
@@ -3985,4 +3907,38 @@ msgstr ""
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
 msgid "on"
+msgstr ""
+
+#. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_sales_order__allowed_product_ids
+msgid "Allowed Products"
+msgstr ""
+
+#. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_customer__price_condition_line_ids
+msgid "Price Condition Line"
+msgstr ""
+
+#. module: sales
+#: model:ir.model.fields,help:sales.field_sales_sales_order__allowed_product_ids
+msgid "Products listed in the price conditions valid today for the customer."
+msgstr ""
+
+#. module: sales
+#: model:ir.model.constraint,message:sales.constraint_sales_price_condition_product_discount_range
+msgid "The discount must be between 0 and 100%."
+msgstr ""
+
+#. module: sales
+#: model:ir.model.constraint,message:sales.constraint_sales_price_condition_product_price_product_quantity_uniq
+msgid ""
+"The same product and minimum quantity can only be listed once in a price "
+"condition."
+msgstr ""
+
+#. module: sales
+#: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
+msgid ""
+"This customer has no valid price condition, so there are no products to "
+"choose from."
 msgstr ""

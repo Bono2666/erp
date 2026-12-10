@@ -1205,3 +1205,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:general.village_view_form
 msgid "e.g. VILL-001"
 msgstr ""
+
+#. module: general
+#. odoo-javascript
+#: code:addons/general/static/src/js/list_add_button.js:0
+#, python-format
+msgid "Add Line"
+msgstr ""

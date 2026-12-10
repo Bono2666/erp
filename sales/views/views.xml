@@ -9,10 +9,8 @@
         <tree>
           <field name="price_condition_id"/>
           <field name="price_name"/>
-          <field name="applied_on" string="Applicable On"/>
-          <field name="customer_applied_on" string="Customers"/>
-          <field name="min_quantity"/>
-          <field name="price"/>
+          <field name="product_ids" widget="many2many_tags"/>
+          <field name="customer_ids" widget="many2many_tags"/>
           <field name="date_start" string="Start Date"/>
           <field name="date_end" string="End Date"/>
         </tree>
@@ -870,70 +868,33 @@
                 </div>
               </div>
             </div>
+            <group>
+              <group>
+                <field name="date_start"
+                      widget="daterange"
+                      options="{'end_date_field': 'date_end'}"
+                      readonly="not is_edit and id"/>
+              </group>
+            </group>
             <notebook>
-              <page name="rules" string="Price Rules">
-                <group>
-                  <group name="group_price_computation" string="Price Computation">
-                    <field name="compute_price" readonly="not is_edit and id" widget="radio"/>
-                    <field name="fixed_price" readonly="not is_edit and id" invisible="compute_price != 'fixed'" style="width: 40%;"/>
-                    <label for="percent_price" invisible="compute_price != 'discount'"/>
-                    <div class="o_row" invisible="compute_price != 'discount'" style="width: 20% !important;">
-                        <field name="percent_price" 
-                              readonly="not is_edit and id" 
-                              nolabel="1"/>
-                        <span>%%</span>
-                    </div>
-                  </group>
-                  <group name="group_conditions" string="Conditions">
-                    <field name="min_quantity" readonly="not is_edit and id"/>
-                    <field name="date_start" 
-                          widget="daterange" 
-                          options="{'end_date_field': 'date_end'}" 
-                          readonly="not is_edit and id"/>
-                  </group>
-                </group>
-              </page>
               <page name="products" string="Product">
-                <group name="product_conditions" string="Conditions">
-                    <field name="applied_on" readonly="not is_edit and id" widget="radio"/>
-                    <field name="product_category_ids" widget="many2many_tags" 
-                          invisible="applied_on != 'category'" 
-                          readonly="not is_edit and id"/>
-                </group>
-
-                <!-- Letakkan di luar group utama agar tidak terikat grid kiri-kanan -->
-                <div invisible="applied_on != 'product'" style="width: 100% !important;">
-                    <field name="product_ids" 
-                          nolabel="1" 
-                          readonly="not is_edit and id"
-                          style="width: 100% !important;">
-                        <tree editable="bottom">
-                            <field name="product_id" options="{'no_open': True, 'no_create': True}"/>
-                            <field name="price_id" column_invisible="1"/>
-                        </tree>
-                    </field>
-                </div>
+                <field name="product_ids" nolabel="1" readonly="not is_edit and id">
+                  <tree editable="bottom">
+                    <field name="product_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="price"/>
+                    <field name="discount"/>
+                    <field name="min_quantity"/>
+                    <field name="price_id" column_invisible="1"/>
+                  </tree>
+                </field>
               </page>
               <page name="customers" string="Customer">
-                <group name="customer_conditions" string="Conditions">
-                    <field name="customer_applied_on" readonly="not is_edit and id" widget="radio"/>
-                    <field name="customer_category_ids" widget="many2many_tags" 
-                          invisible="customer_applied_on != 'category'" 
-                          readonly="not is_edit and id" options="{'no_open': True, 'no_create': True}"/>
-                </group>
-
-                <!-- Letakkan di luar group utama agar tidak terikat grid kiri-kanan -->
-                <div invisible="customer_applied_on != 'customer'" style="width: 100% !important;">
-                    <field name="customer_ids" 
-                          nolabel="1" 
-                          readonly="not is_edit and id"
-                          style="width: 100% !important;">
-                        <tree editable="bottom">
-                            <field name="customer_id" options="{'no_open': True, 'no_create': True}"/>
-                            <field name="price_id" column_invisible="1"/>
-                        </tree>
-                    </field>
-                </div>
+                <field name="customer_ids" nolabel="1" readonly="not is_edit and id">
+                  <tree editable="bottom">
+                    <field name="customer_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="price_id" column_invisible="1"/>
+                  </tree>
+                </field>
               </page>
             </notebook>
           </sheet>
@@ -1155,7 +1116,6 @@
                                  widget="many2many_tags"
                                  options="{'no_create': True, 'no_open': True}"
                                  placeholder="Select price conditions..."
-                                 domain="[('customer_applied_on', '=', 'customer')]"
                           />
                       </group>
                   </page>
@@ -1409,9 +1369,14 @@
                 </group>
                 <notebook colspan="4">
                     <page string="Order Lines" name="order_lines">
+                        <field name="allowed_product_ids" invisible="1"/>
+                        <div class="alert alert-warning mb-0" role="alert"
+                             invisible="not customer_id or allowed_product_ids or state in ['cancel', 'wait_approval'] or (not is_edit and id)">
+                            This customer has no valid price condition, so there are no products to choose from.
+                        </div>
                         <field name="order_line_ids" string="Order Lines" readonly="state in ['cancel', 'wait_approval'] or (not is_edit and id)">
                             <tree editable="bottom">
-                                <field name="product_id" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" force_save="1"/>
+                                <field name="product_id" domain="[('id', 'in', parent.allowed_product_ids)]" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" force_save="1"/>
                                 <field name="quantity"/>
                                 <field name="product_unit" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
                                 <field name="unit_price" force_save="1" readonly="1"/>

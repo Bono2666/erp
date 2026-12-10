@@ -147,11 +147,6 @@ msgid ""
 msgstr "<span style=\"margin-left: 5px;\">%. Masukkan persentase diskon yang akan diterapkan ke semua baris pesanan.</span>"
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "<span>%</span>"
-msgstr ""
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.report_sales_invoice_template
 msgid "<span>, </span>"
 msgstr ""
@@ -308,16 +303,6 @@ msgid "Address Display"
 msgstr "Tampilan Alamat"
 
 #. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__customer_applied_on__all
-msgid "All Customers"
-msgstr "Semua Pelanggan"
-
-#. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__applied_on__all
-msgid "All Products"
-msgstr "Semua Produk"
-
-#. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_approval_matrix__approve
 msgid "Allow Approve"
 msgstr "Izinkan Persetujuan"
@@ -384,11 +369,6 @@ msgid ""
 msgstr "Matriks persetujuan memungkinkan Anda mengatur aturan persetujuan pesanan penjualan berdasarkan kriteria seperti nilai pesanan, persentase diskon, dan lainnya. Anda dapat menentukan penyetuju untuk setiap aturan, dan ketika pesanan penjualan memenuhi kriteria, pesanan akan dikirim ke penyetuju yang ditentukan."
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_tree
-msgid "Applicable On"
-msgstr "Berlaku Untuk"
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
 msgid "Apply"
 msgstr "Terapkan"
@@ -397,12 +377,6 @@ msgstr "Terapkan"
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
 msgid "Apply Discount"
 msgstr "Terapkan Diskon"
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__applied_on
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_applied_on
-msgid "Apply On"
-msgstr "Berlaku Untuk"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__approval_log_ids
@@ -766,16 +740,6 @@ msgid "Components"
 msgstr "Komponen"
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__compute_price
-msgid "Computation"
-msgstr "Perhitungan"
-
-#. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "Conditions"
-msgstr "Kondisi"
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
 #: model_terms:ir.ui.view,arch_db:sales.sales_invoice_form_view
 #: model_terms:ir.ui.view,arch_db:sales.sales_payment_form_view
@@ -1125,7 +1089,6 @@ msgstr "Customer Area"
 #: model:general.menu,menu_name:sales.cust_category_menu
 #: model:ir.actions.act_window,name:sales.cust_category_action
 #: model:ir.model,name:sales.model_sales_cust_category
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_category_ids
 #: model:ir.ui.menu,name:sales.cust_category
 msgid "Customer Categories"
 msgstr "Customer Category"
@@ -1133,7 +1096,6 @@ msgstr "Customer Category"
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_cust_sub_category__category_ref
 #: model:ir.model.fields,field_description:sales.field_sales_customer__cust_category
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__customer_applied_on__category
 msgid "Customer Category"
 msgstr "Kategori Customer"
 
@@ -1153,11 +1115,6 @@ msgstr "ID Customer harus unik! Customer dengan ID ini sudah ada."
 #: model_terms:ir.ui.view,arch_db:sales.customer_view_form
 msgid "Customer Name"
 msgstr "Nama Customer"
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_priority
-msgid "Customer Priority"
-msgstr "Prioritas Customer"
 
 #. module: sales
 #: model:ir.model,name:sales.model_sales_cust_sub_category
@@ -1199,7 +1156,6 @@ msgstr "Customer Type"
 #: model:ir.model.fields,field_description:sales.field_sales_price_condition__customer_ids
 #: model:ir.ui.menu,name:sales.customer_customer_menu
 #: model:ir.ui.menu,name:sales.customer_menu
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_tree
 msgid "Customers"
 msgstr "Customer"
 
@@ -1295,14 +1251,13 @@ msgid "Description"
 msgstr "Deskripsi"
 
 #. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__discount
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order_line__discount
 msgid "Disc.%"
 msgstr "Diskon %"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_discount_wizard__discount_percentage
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__percent_price
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__compute_price__discount
 #: model_terms:ir.ui.view,arch_db:sales.discount_wizard_form_view
 #: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
 msgid "Discount"
@@ -1596,12 +1551,6 @@ msgstr "Penjelasan"
 #: model:ir.model.fields.selection,name:sales.selection__sales_sales_approval_matrix__approved_as__finalizer
 msgid "Finalizer"
 msgstr "Penyetuju Akhir"
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__fixed_price
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__compute_price__fixed
-msgid "Fixed Price"
-msgstr "Harga Tetap"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_sales_order__message_follower_ids
@@ -2030,7 +1979,7 @@ msgid "Messages"
 msgstr "Pesan"
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__min_quantity
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__min_quantity
 msgid "Min. Quantity"
 msgstr "Kuantitas Minimum"
 
@@ -2559,15 +2508,10 @@ msgid "Previous Payments"
 msgstr "Pembayaran Sebelumnya"
 
 #. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__price
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition_product__price
 #: model:ir.model.fields,field_description:sales.field_sales_products__price
 msgid "Price"
 msgstr "Harga"
-
-#. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "Price Computation"
-msgstr "Perhitungan Harga"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_customer__price_condition_ids
@@ -2614,11 +2558,6 @@ msgid "Price Name"
 msgstr "Nama Harga"
 
 #. module: sales
-#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
-msgid "Price Rules"
-msgstr "Aturan Harga"
-
-#. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.products_kanban
 msgid "Price:"
 msgstr "Harga:"
@@ -2646,14 +2585,12 @@ msgstr "Produk"
 #: model:general.menu,menu_name:sales.product_category_menu
 #: model:ir.actions.act_window,name:sales.product_category_action
 #: model:ir.model,name:sales.model_sales_product_category
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__product_category_ids
 #: model:ir.ui.menu,name:sales.product_category_menu_act
 msgid "Product Categories"
 msgstr "Product Category"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_products__product_category
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__applied_on__category
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Product Category"
 msgstr "Kategori Produk"
@@ -2679,11 +2616,6 @@ msgstr "ID Produk harus unik! Produk dengan ID ini sudah ada."
 #: model_terms:ir.ui.view,arch_db:sales.products_view_form
 msgid "Product Name"
 msgstr "Nama Produk"
-
-#. module: sales
-#: model:ir.model.fields,field_description:sales.field_sales_price_condition__product_priority
-msgid "Product Priority"
-msgstr "Prioritas Produk"
 
 #. module: sales
 #: model:ir.model.fields,field_description:sales.field_sales_product_category__product_type
@@ -3268,16 +3200,6 @@ msgstr "Nama Pemesan"
 #: model:ir.model.fields,field_description:sales.field_sales_invoice_line__source_subtotal
 msgid "Source Untaxed Amount"
 msgstr "Jumlah Tanpa Pajak Sumber"
-
-#. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__customer_applied_on__customer
-msgid "Specific Customers"
-msgstr "Pelanggan Tertentu"
-
-#. module: sales
-#: model:ir.model.fields.selection,name:sales.selection__sales_price_condition__applied_on__product
-msgid "Specific Products"
-msgstr "Produk Tertentu"
 
 #. module: sales
 #: model_terms:ir.ui.view,arch_db:sales.price_condition_tree
@@ -3986,3 +3908,37 @@ msgstr "cth. https://www.odoo.com"
 #: model_terms:ir.ui.view,arch_db:sales.payment_terms_view_form
 msgid "on"
 msgstr "pada"
+
+#. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_sales_order__allowed_product_ids
+msgid "Allowed Products"
+msgstr "Produk yang Diizinkan"
+
+#. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_customer__price_condition_line_ids
+msgid "Price Condition Line"
+msgstr "Baris Kondisi Harga"
+
+#. module: sales
+#: model:ir.model.fields,help:sales.field_sales_sales_order__allowed_product_ids
+msgid "Products listed in the price conditions valid today for the customer."
+msgstr "Produk pada kondisi harga customer yang berlaku hari ini."
+
+#. module: sales
+#: model:ir.model.constraint,message:sales.constraint_sales_price_condition_product_discount_range
+msgid "The discount must be between 0 and 100%."
+msgstr "Diskon harus antara 0 dan 100%."
+
+#. module: sales
+#: model:ir.model.constraint,message:sales.constraint_sales_price_condition_product_price_product_quantity_uniq
+msgid ""
+"The same product and minimum quantity can only be listed once in a price "
+"condition."
+msgstr "Produk dengan minimum kuantitas yang sama hanya boleh dicantumkan satu kali dalam satu kondisi harga."
+
+#. module: sales
+#: model_terms:ir.ui.view,arch_db:sales.quotation_view_form
+msgid ""
+"This customer has no valid price condition, so there are no products to "
+"choose from."
+msgstr "Customer ini belum punya kondisi harga yang berlaku, jadi belum ada produk yang bisa dipilih."

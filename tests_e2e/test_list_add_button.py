@@ -5,13 +5,13 @@ from .config import BASE_URL, TIMEOUT
 from .helpers import api_session, call_kw
 
 GRIDS = [  # model, field, label, opens a dialog instead of an inline row
-    ("sales.cust_category", "sub_category_ids", "Add", False),
-    ("sales.products", "bom_ids", "Add", False),
-    ("sales.price_condition", "product_ids", "Add", False),
+    ("sales.cust_category", "sub_category_ids", "Add Line", False),
+    ("sales.products", "bom_ids", "Add Line", False),
+    ("sales.price_condition", "product_ids", "Add Line", False),
     ("sales.sales_order", "order_line_ids", "Add Product", False),
-    ("hcm.employee", "family_ids", "Add", False),
-    ("hcm.employee", "education_ids", "Add", True),
-    ("general.custom_users", "menu_ids", "Add", False),
+    ("hcm.employee", "family_ids", "Add Line", False),
+    ("hcm.employee", "education_ids", "Add Line", True),
+    ("general.custom_users", "menu_ids", "Add Line", False),
 ]
 
 

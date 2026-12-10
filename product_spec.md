@@ -561,7 +561,7 @@ _escapeHtml(str) {
 | `cust_area` | Many2one → `sales.cust_area` | |
 | `tags` | Char | Google Maps address tag |
 | `pkp` | Boolean | Pendapatan Kena Pajak (default=False) |
-| `price_condition_ids` | Many2many → `sales.price_condition` | Through: `customer_price_condition_rel` |
+| `price_condition_ids` | Many2many → `sales.price_condition` | Computed + inverse dari grid customer di Price Condition (`sales.price_condition_customer`) |
 | `payment_terms` | Many2one → `sales.payment_terms` | Domain: Account Type = Customer |
 | `contact_name`, `telephone`, `email`, `website` | Char | Contact info |
 | `sold_to_ids` | One2many → `sales.sold_to` | Sold To addresses |
@@ -573,13 +573,8 @@ _escapeHtml(str) {
 
 **Behavior:**
 - `create()` (line 452): **create `res.partner`** (name, email, phone, street, city, country, state, user_id, vat, image). `customer_id` diisi manual oleh user (tidak ada auto-generation sequence)
-- `write()` (line 492): Sync ke `res.partner`. Jika `cust_category` berubah → trigger `_resync_price_conditions()`
+- `write()` (line 492): Sync ke `res.partner`.
 - `unlink()` (line 555): Cascade delete `res.partner`
-
-**Price Condition Sync** (`_resync_price_conditions`, line 569):
-1. Hapus semua M2M link via raw SQL
-2. Query `sales.price_condition` yang applicable (valid dates + customer scope match)
-3. Tambahkan condition ke M2M link
 
 **Model: `sales.ship_to`** (`sales/models/models.py`)
 
@@ -742,39 +737,17 @@ def _compute_subtotal(self):
 
 #### 2.4.3 Price Conditions
 
-**Model: `sales.price_condition`** (`sales/models/models.py:1016-1143`)
+**Model: `sales.price_condition`**
 
 | Field | Tipe | Keterangan |
 |-------|------|------------|
 | `price_condition_id` | Char | **Required, manual input** (e.g. `PC-001`), unique (SQL constraint `price_condition_id_unique`), readonly saat edit |
 | `price_name` | Char | |
-| `date_start`, `date_end` | Datetime | Validity period |
-| `min_quantity` | Integer | Default 1 |
-| `compute_price` | Selection | fixed/discount |
-| `fixed_price` | Float | digits=(16,0) |
-| `percent_price` | Float | Discount % |
-| `price` | Char | Computed: display |
-| `applied_on` | Selection | all/category/product (Product scope) |
-| `product_category_ids` | Many2many → `sales.product_category` | |
-| `product_ids` | One2many → `sales.price_condition_product` | |
-| `product_priority` | Integer | Computed: all=3, category=2, product=1 |
-| `customer_applied_on` | Selection | all/category/customer (Customer scope) |
-| `customer_category_ids` | Many2many → `sales.cust_category` | |
-| `customer_ids` | One2many → `sales.price_condition_customer` | |
-| `customer_priority` | Integer | Computed: all=3, category=2, customer=1 |
+| `date_start`, `date_end` | Datetime | Masa berlaku (di atas tab). Kosong = tidak dibatasi |
+| `product_ids` | One2many → `sales.price_condition_product` | Grid tab Produk: `product_id`, `price`, `discount`, `min_quantity`. Unik per produk + minimum kuantitas |
+| `customer_ids` | One2many → `sales.price_condition_customer` | Grid tab Customer. Kondisi hanya berlaku untuk customer di grid ini |
 
-**Ordering:**
-```python
-_order = 'customer_priority asc, product_priority asc, id desc'
-```
-
-**Sync Logic** (`_sync_to_customers`, line 1083):
-1. Hapus semua M2M link via raw SQL
-2. Cari target customers berdasarkan `customer_applied_on`:
-   - `all` → semua customers
-   - `category` → customers di category yang match
-   - `customer` → customers spesifik
-3. Tambahkan condition ke matching customers via `(4, id)` command
+Produk yang sama boleh dicantumkan beberapa kali dengan `min_quantity` berbeda (harga bertingkat).
 
 #### 2.4.4 Payment Terms
 
@@ -1112,8 +1085,8 @@ Default content di-load ke `note` field di sales order baru via `default_get()`.
 | `sales.taxes` | `sales_taxes` | `name`, `tax_percentage`, `default_tax` |
 | `sales.bom` | `sales_bom` | `name`, `product_id`, `overhead_cost`, `line_ids`, `total_bom_cost` |
 | `sales.bom_line` | `sales_bom_line` | `bom_id`, `component_id`, `quantity`, `component_cost`, `subtotal` |
-| `sales.price_condition` | `sales_price_condition` | `price_condition_id`, `price_name`, `date_start/end`, `compute_price`, `fixed_price`, `percent_price`, `applied_on`, `customer_applied_on` |
-| `sales.price_condition_product` | `sales_price_condition_product` | `price_id`, `product_id` |
+| `sales.price_condition` | `sales_price_condition` | `price_condition_id`, `price_name`, `date_start/end` |
+| `sales.price_condition_product` | `sales_price_condition_product` | `price_id`, `product_id`, `price`, `discount`, `min_quantity` |
 | `sales.price_condition_customer` | `sales_price_condition_customer` | `price_id`, `customer_id` |
 | `sales.account_type` | `sales_account_type` | `name` |
 | `sales.payment_terms` | `sales_payment_terms` | `payment_terms_id`, `sales_text`, `early_discount`, `account_type`, `baseline_date` |
@@ -1169,7 +1142,7 @@ sales
 ├── sales.products → type, category, unit, customer_tax, currency_id
 ├── sales.bom → product (cascade)
 │   └── sales.bom_line → bom (cascade), component (product)
-├── sales.price_condition → product_category (m2m), product (o2m), cust_category (m2m), customer (o2m)
+├── sales.price_condition → product (o2m), customer (o2m)
 ├── sales.payment_terms → account_type (m2m)
 │   └── sales.payment_terms_detail → payment_terms
 ├── sales.sales_order → customer, sold_to, ship_to, bill_to, payment_terms, salesperson
@@ -1191,48 +1164,20 @@ sales
 
 ### 5.1 Price Condition Matching Algorithm
 
-**Lokasi:** `sales/models/models.py:2283-2349` (method `_onchange_product_id_price_condition`)
+**Lokasi:** `price_condition._get_customer_rules`, `sales_order._compute_allowed_product_ids`, `sales_order_line._onchange_product_id_price_condition` / `_onchange_quantity`
 
 ```
-INPUT: product_id, customer_id, quantity
-OUTPUT: unit_price, discount, base_discount
-
-ALGORITHM:
-1. Build domain filter:
-   ├── date_start <= today <= date_end
-   ├── customer_applied_on == 'all'
-   │   OR customer_applied_on == 'category' AND customer.cust_category IN customer_category_ids
-   │   OR customer_applied_on == 'customer' AND customer IN customer_ids
-   └── min_quantity <= quantity
-
-2. Search sales.price_condition
-   ORDER BY customer_priority ASC, product_priority ASC, id DESC
-
-3. For each condition (sorted):
-   ├── Product scope check:
-   │   ├── applied_on == 'all' → match
-   │   ├── applied_on == 'category' → product.product_category IN product_category_ids
-   │   └── applied_on == 'product' → product IN product_ids
-   │
-   └── On first product match:
-       ├── compute_price == 'fixed' → set unit_price = fixed_price, discount = 0
-       └── compute_price == 'discount' → set discount = percent_price, base_discount = percent_price
-       └── BREAK (most specific wins)
+1. Price condition yang berlaku = masa berlaku mencakup saat ini
+   DAN customer transaksi ada di grid customer-nya.
+2. Produk yang bisa dipilih di Quotation / Sales Order = produk di grid
+   kondisi-kondisi tersebut (dan sales_ok). Tanpa kondisi: tidak ada produk.
+3. Harga baris = baris grid produk dengan min_quantity <= quantity:
+   ├── kondisi terbaru dulu, lalu min_quantity tertinggi
+   ├── unit_price = price (0 = base_price produk), discount = base_discount = discount
+   └── minimum belum tercapai → base_price produk, tanpa diskon
+4. Saat quantity diubah, diskon yang diketik user dipertahankan bila lebih besar.
+   Bila produk tidak lagi tercakup kondisi apa pun, harga lama dipertahankan.
 ```
-
-**Priority Matrix:**
-
-| Customer Scope | Product Scope | customer_priority | product_priority |
-|----------------|---------------|-------------------|------------------|
-| All | All | 3 | 3 |
-| All | Category | 3 | 2 |
-| All | Specific | 3 | 1 |
-| Category | All | 2 | 3 |
-| Category | Category | 2 | 2 |
-| Category | Specific | 2 | 1 |
-| Specific | All | 1 | 3 |
-| Specific | Category | 1 | 2 |
-| Specific | Specific | 1 | 1 |
 
 ### 5.2 Stock Indent Detection
 
@@ -1322,7 +1267,6 @@ CREATE:
 
 WRITE:
 ├── Sync changed fields ke res.partner
-├── Jika cust_category berubah → _resync_price_conditions()
 
 UNLINK:
 └── Cascade delete res.partner

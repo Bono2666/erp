@@ -458,23 +458,17 @@ The effective cost of a product is determined by a recursive algorithm with cycl
 
 Model: `sales.price_condition`
 
-Complex pricing rules with priority-based matching:
+A list of products (with price, discount and minimum quantity) agreed for a list of customers during a validity period.
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |
 | `price_condition_id` | Char | **Required manual input** (e.g. `PC-001`), unique via SQL constraint, read-only when editing existing records. No sequence auto-generation |
 | `price_name` | Char | Descriptive name |
 | `date_start` / `date_end` | Datetime | Validity period |
-| `compute_price` | Selection | Fixed Price or Discount (%) |
+| `product_ids` | Grid | Product, price, discount (%), minimum quantity |
+| `customer_ids` | Grid | Customers the condition applies to |
 
-| Dimension      | Values                                        | Priority               |
-| -------------- | --------------------------------------------- | ---------------------- |
-| Product scope  | All (3), Category (2), Specific Products (1)  | Higher = less specific |
-| Customer scope | All (3), Category (2), Specific Customers (1) | Higher = less specific |
-
-**Computation modes:** Fixed Price or Discount (%)
-
-**Sync behavior:** When a price condition is created/updated, it auto-syncs to matching customers via `customer_price_condition_rel` m2m table.
+Quotations and sales orders only offer the products of the conditions that are valid today for the customer. When several conditions list the same product, the newest one whose minimum quantity is reached wins.
 
 ### 6.4 Payment Terms
 
