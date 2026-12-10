@@ -48,7 +48,7 @@ def data():
         ids[n] = product(n)
     ids["valid"] = condition("valid", [ids["Buyer"]], [
         (ids["Listed"], 40000, 10, 1), (ids["Tiered"], 45000, 0, 5), (ids["Tiered"], 30000, 20, 10)])
-    condition("open-ended", [ids["Buyer"]], [(ids["Open"], 0, 0, 1)], end=False)
+    condition("long", [ids["Buyer"]], [(ids["Open"], 0, 0, 1)], end=365)
     condition("expired", [ids["Buyer"]], [(ids["Expired"], 1, 0, 1)], start=-30, end=-1)
     condition("future", [ids["Buyer"]], [(ids["Future"], 1, 0, 1)], start=10, end=30)
     condition("foreign", [ids["Other"]], [(ids["Foreign"], 1, 0, 1)])
@@ -264,7 +264,7 @@ def test_conflicts_are_refused_on_save(data):
             call()
     write = lambda cid, vals: call_kw(data["session"], CONDITION, "write", args=[[cid], vals])
     refused(lambda: _create_condition(data, "dup", ["Buyer", "Nobody"], ["Listed"]))
-    refused(lambda: _create_condition(data, "dup", ["Buyer"], ["Listed"], start=False, end=False))
+    refused(lambda: _create_condition(data, "dup", ["Buyer"], ["Listed"], start=-90, end=90))
     # same product for another customer, or same customer in another period
     other = _create_condition(data, "other", ["Nobody"], ["Listed"])
     later = _create_condition(data, "later", ["Buyer"], ["Listed"], start=40, end=50)
@@ -301,7 +301,6 @@ def test_period_must_end_after_it_starts(data):
     for vals in ({"date_end": _dt(4)}, {"date_start": _dt(11)}):
         with pytest.raises(Exception, match="must end after it starts"):
             call_kw(data["session"], CONDITION, "write", args=[[cid], vals])
-    call_kw(data["session"], CONDITION, "write", args=[[cid], {"date_end": False}])
 
 
 def test_changed_period_must_be_free_of_existing_conflicts(data):
@@ -342,3 +341,32 @@ def test_form_does_not_warn_when_the_new_period_is_free(logged_in_page, data):
     start.press("Tab")
     page.wait_for_timeout(2500)
     assert page.locator(".modal").count() == 0
+
+
+def test_period_is_required(data):
+    cid = _create_condition(data, "period", start=5, end=10)
+    for vals in ({"date_end": False}, {"date_start": False}):
+        with pytest.raises(Exception, match="mandatory field is not set|Missing required"):
+            call_kw(data["session"], CONDITION, "write", args=[[cid], vals])
+    for kwargs in ({"start": False}, {"end": False}):
+        with pytest.raises(Exception, match="mandatory field is not set|Missing required"):
+            _create_condition(data, "blank", **kwargs)
+
+
+@pytest.mark.parametrize("filled", [(), (0,)], ids=["no dates", "only start"])
+def test_form_requires_both_dates(logged_in_page, data, filled):
+    page = logged_in_page
+    ref = call_kw(data["session"], "ir.model.data", "search_read",
+                  args=[[("module", "=", "sales"), ("name", "=", "price_condition_action")], ["res_id"]])
+    page.goto(f"{BASE_URL}/web#action={ref[0]['res_id']}&model={CONDITION}&view_type=form", timeout=TIMEOUT)
+    page.locator(".o_form_view div[name='price_condition_id'] input").fill(f"{PREFIX}-ui-{data['sfx']}")
+    boxes = page.locator("div[name='date_start'] input")
+    assert boxes.count() == 2
+    for i in filled:
+        boxes.nth(i).fill((datetime.now() + timedelta(days=3)).strftime("%m/%d/%Y %H:%M:%S"))
+        boxes.nth(i).press("Enter")
+        boxes.nth(i).press("Tab")
+        page.wait_for_timeout(1000)
+    page.locator("button[name='action_save']:visible").first.click()
+    page.locator(".o_notification", has_text="Invalid fields").first.wait_for(timeout=TIMEOUT)
+    assert not call_kw(data["session"], CONDITION, "search", args=[[("price_condition_id", "=", f"{PREFIX}-ui-{data['sfx']}")]])

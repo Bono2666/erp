@@ -1044,8 +1044,8 @@ class price_condition(models.Model):
 
     price_condition_id = fields.Char(string="Price Condition ID", required=True)
     price_name = fields.Char(string="Price Name")
-    date_start = fields.Datetime(string="Validity")
-    date_end = fields.Datetime(string="Expiry Date")
+    date_start = fields.Datetime(string="Validity", required=True)
+    date_end = fields.Datetime(string="Expiry Date", required=True)
     product_ids = fields.One2many(
         'sales.price_condition_product', 'price_id', string="Product")
     customer_ids = fields.One2many(
@@ -1063,7 +1063,11 @@ class price_condition(models.Model):
     ]
 
     def _get_overlapping_conditions(self):
-        """Other conditions whose validity overlaps (blank date = no limit)."""
+        """Other conditions whose validity overlaps.
+
+        Dates are required, but still blank while the form is being filled:
+        until then they count as unlimited.
+        """
         self.ensure_one()
         domain = [('id', 'not in', self.ids)]
         if self.date_start:

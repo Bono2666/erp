@@ -1,4 +1,5 @@
 import time
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -71,6 +72,12 @@ def test_price_condition_manual_id_creation(logged_in_page):
 
     page.locator('div[name="price_condition_id"] input').first.fill(pc_id)
     page.locator('div[name="price_name"] textarea, div[name="price_name"] input').first.fill(f"E2E Manual ID Price Condition {suffix}")
+    dates = page.locator('div[name="date_start"] input')
+    for i, days in enumerate((1, 30)):
+        dates.nth(i).fill((datetime.now() + timedelta(days=days)).strftime("%m/%d/%Y %H:%M:%S"))
+        dates.nth(i).press("Enter")
+        dates.nth(i).press("Tab")
+        page.wait_for_timeout(1000)
     page.wait_for_timeout(300)
 
     page.get_by_role("button", name="Save").first.click()

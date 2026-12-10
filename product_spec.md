@@ -743,7 +743,7 @@ def _compute_subtotal(self):
 |-------|------|------------|
 | `price_condition_id` | Char | **Required, manual input** (e.g. `PC-001`), unique (SQL constraint `price_condition_id_unique`), readonly saat edit |
 | `price_name` | Char | |
-| `date_start`, `date_end` | Datetime | Masa berlaku (di atas tab). Kosong = tidak dibatasi |
+| `date_start`, `date_end` | Datetime | **Required.** Masa berlaku (di atas tab) |
 | `product_ids` | One2many → `sales.price_condition_product` | Grid tab Produk: `product_id`, `price`, `discount`, `min_quantity`. Unik per produk + minimum kuantitas |
 | `customer_ids` | One2many → `sales.price_condition_customer` | Grid tab Customer. Kondisi hanya berlaku untuk customer di grid ini |
 

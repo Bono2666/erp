@@ -464,7 +464,7 @@ A list of products (with price, discount and minimum quantity) agreed for a list
 | ----- | ---- | ----- |
 | `price_condition_id` | Char | **Required manual input** (e.g. `PC-001`), unique via SQL constraint, read-only when editing existing records. No sequence auto-generation |
 | `price_name` | Char | Descriptive name |
-| `date_start` / `date_end` | Datetime | Validity period |
+| `date_start` / `date_end` | Datetime | Validity period, **required** |
 | `product_ids` | Grid | Product, price, discount (%), minimum quantity |
 | `customer_ids` | Grid | Customers the condition applies to |
 
