@@ -874,13 +874,21 @@
                       widget="daterange"
                       options="{'end_date_field': 'date_end'}"
                       readonly="not is_edit and id"/>
+                <!-- listed so that changing only the end date refreshes the grids' choices -->
+                <field name="date_end" invisible="1"/>
+                <field name="taken_product_ids" invisible="1"/>
+                <field name="taken_customer_ids" invisible="1"/>
               </group>
             </group>
             <notebook>
               <page name="products" string="Product">
+                <div class="text-muted mb-2" invisible="not taken_product_ids or (id and not is_edit)">
+                  Products that already have a price for these customers in another price condition during this period are not shown.
+                </div>
                 <field name="product_ids" nolabel="1" readonly="not is_edit and id">
                   <tree editable="bottom">
-                    <field name="product_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="product_id" options="{'no_open': True, 'no_create': True}"
+                           domain="[('sales_ok', '=', True), ('id', 'not in', parent.taken_product_ids)]"/>
                     <field name="price"/>
                     <field name="discount"/>
                     <field name="min_quantity"/>
@@ -889,9 +897,13 @@
                 </field>
               </page>
               <page name="customers" string="Customer">
+                <div class="text-muted mb-2" invisible="not taken_customer_ids or (id and not is_edit)">
+                  Customers that already have a price for these products in another price condition during this period are not shown.
+                </div>
                 <field name="customer_ids" nolabel="1" readonly="not is_edit and id">
                   <tree editable="bottom">
-                    <field name="customer_id" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="customer_id" options="{'no_open': True, 'no_create': True}"
+                           domain="[('id', 'not in', parent.taken_customer_ids)]"/>
                     <field name="price_id" column_invisible="1"/>
                   </tree>
                 </field>

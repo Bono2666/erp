@@ -749,6 +749,8 @@ def _compute_subtotal(self):
 
 Produk yang sama boleh dicantumkan beberapa kali dengan `min_quantity` berbeda (harga bertingkat).
 
+**Validasi:** satu produk hanya boleh diatur sekali untuk satu customer pada periode yang sama. Dropdown grid menyembunyikan produk/customer yang sudah berpasangan di kondisi lain dengan masa berlaku bertumpuk (`taken_product_ids`, `taken_customer_ids`), dan penyimpanan ditolak bila tetap bentrok (`_check_conflicts`, termasuk lewat form customer). Bentrok lama dibiarkan sehingga bisa diperbaiki bertahap.
+
 #### 2.4.4 Payment Terms
 
 **Model: `sales.payment_terms`** (`sales/models/models.py:919-1002`)

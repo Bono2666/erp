@@ -520,9 +520,8 @@ class customer(models.Model):
             lines = record.price_condition_line_ids
             missing = wanted - lines.price_id
             lines.filtered(lambda l: l.price_id not in wanted).unlink()
-            self.env['sales.price_condition_customer'].create([
-                {'price_id': condition.id, 'customer_id': record.id}
-                for condition in missing])
+            for condition in missing:
+                condition.write({'customer_ids': [(0, 0, {'customer_id': record.id})]})
 
     def write(self, vals):
         if self.env.context.get('_address_cascade'):
@@ -1032,6 +1031,9 @@ class price_condition(models.Model):
 
     Sales orders only offer the products listed in the conditions that are
     valid today and list the order's customer (see sales_order).
+
+    A product may be agreed only once per customer at any time: conditions
+    with overlapping periods cannot share both a product and a customer.
     """
     _name = 'sales.price_condition'
     _inherit = ['navigation.mixin']
@@ -1048,12 +1050,80 @@ class price_condition(models.Model):
         'sales.price_condition_product', 'price_id', string="Product")
     customer_ids = fields.One2many(
         'sales.price_condition_customer', 'price_id', string="Customers")
+    # Choices the grids leave out, already taken by overlapping conditions
+    taken_product_ids = fields.Many2many(
+        'sales.products', compute='_compute_taken_ids')
+    taken_customer_ids = fields.Many2many(
+        'sales.customer', compute='_compute_taken_ids')
     is_edit = fields.Boolean(default=False)
 
     _sql_constraints = [
         ('price_condition_id_unique', 'unique(price_condition_id)',
          'Price Condition ID must be unique! A condition with this ID already exists.'),
     ]
+
+    def _get_overlapping_conditions(self):
+        """Other conditions whose validity overlaps (blank date = no limit)."""
+        self.ensure_one()
+        domain = [('id', 'not in', self.ids)]
+        if self.date_start:
+            domain += ['|', ('date_end', '=', False), ('date_end', '>', self.date_start)]
+        if self.date_end:
+            domain += ['|', ('date_start', '=', False), ('date_start', '<', self.date_end)]
+        return self.search(domain)
+
+    @api.depends('date_start', 'date_end', 'product_ids.product_id', 'customer_ids.customer_id')
+    def _compute_taken_ids(self):
+        for record in self:
+            others = record._get_overlapping_conditions()
+            products = record.product_ids.product_id._origin
+            customers = record.customer_ids.customer_id._origin
+            record.taken_product_ids = others.filtered(
+                lambda c: c.customer_ids.customer_id & customers).product_ids.product_id
+            record.taken_customer_ids = others.filtered(
+                lambda c: c.product_ids.product_id & products).customer_ids.customer_id
+
+    def _get_conflicts(self):
+        """{(condition, other condition, product, customer)} agreed twice."""
+        return {
+            (record, other, product, customer)
+            for record in self
+            for other in record._get_overlapping_conditions()
+            for product in record.product_ids.product_id & other.product_ids.product_id
+            for customer in record.customer_ids.customer_id & other.customer_ids.customer_id
+        }
+
+    def _check_conflicts(self, known=frozenset()):
+        """Refuse new conflicts; `known` ones may stay so they can be fixed
+        one at a time."""
+        conflicts = self._get_conflicts() - known
+        if not conflicts:
+            return
+        lines = set()
+        for _record, other, product, customer in conflicts:  # _() needs self: no comprehension
+            lines.add(_("%(product)s for %(customer)s (in %(condition)s)",
+                        product=product.display_name, customer=customer.display_name,
+                        condition=other.price_condition_id))
+        lines = sorted(lines)
+        more = ["..."] if len(lines) > 10 else []
+        raise ValidationError(_(
+            "These products already have a price for the same customer in another "
+            "price condition with an overlapping validity period:\n%s",
+            "\n".join(["- " + line for line in lines[:10]] + more)))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        records._check_conflicts()
+        return records
+
+    def write(self, vals):
+        if not {'date_start', 'date_end', 'product_ids', 'customer_ids'} & set(vals):
+            return super().write(vals)
+        known = self._get_conflicts()
+        res = super().write(vals)
+        self._check_conflicts(known)
+        return res
 
     @api.model
     def _get_customer_rules(self, customer):

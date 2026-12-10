@@ -3942,3 +3942,43 @@ msgid ""
 "This customer has no valid price condition, so there are no products to "
 "choose from."
 msgstr "Customer ini belum punya kondisi harga yang berlaku, jadi belum ada produk yang bisa dipilih."
+
+#. module: sales
+#. odoo-python
+#: code:addons/sales/models/models.py:0
+#, python-format
+msgid "%(product)s for %(customer)s (in %(condition)s)"
+msgstr "%(product)s untuk %(customer)s (di %(condition)s)"
+
+#. module: sales
+#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
+msgid ""
+"Customers that already have a price for these products in another price "
+"condition during this period are not shown."
+msgstr "Customer yang sudah diatur untuk produk ini di kondisi harga lain pada periode yang sama tidak ditampilkan."
+
+#. module: sales
+#: model_terms:ir.ui.view,arch_db:sales.price_condition_view_form
+msgid ""
+"Products that already have a price for these customers in another price "
+"condition during this period are not shown."
+msgstr "Produk yang sudah diatur untuk customer ini di kondisi harga lain pada periode yang sama tidak ditampilkan."
+
+#. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition__taken_customer_ids
+msgid "Taken Customer"
+msgstr "Customer Terpakai"
+
+#. module: sales
+#: model:ir.model.fields,field_description:sales.field_sales_price_condition__taken_product_ids
+msgid "Taken Product"
+msgstr "Produk Terpakai"
+
+#. module: sales
+#. odoo-python
+#: code:addons/sales/models/models.py:0
+#, python-format
+msgid ""
+"These products already have a price for the same customer in another price condition with an overlapping validity period:\n"
+"%s"
+msgstr "Produk berikut sudah diatur untuk customer yang sama di kondisi harga lain dengan masa berlaku yang bertumpuk:\n%s"

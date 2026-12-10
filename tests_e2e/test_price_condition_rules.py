@@ -181,3 +181,112 @@ def test_customer_form_edits_the_same_list(data):
     assert read("Buyer") == [foreign] and read("Other") == [foreign]
     call_kw(session, CUSTOMER, "write", args=[[data["Buyer"]], {"price_condition_ids": [(5,)]}])
     assert read("Buyer") == [] and read("Other") == [foreign]
+
+
+# --- A product may be agreed only once per customer at any time ---
+
+def _condition_vals(data, name, customers=(), products=(), start=-1, end=30):
+    return {"price_condition_id": f"{PREFIX}-{name}-{data['sfx']}", "price_name": f"{PREFIX} {name}",
+            "date_start": start and _dt(start), "date_end": end and _dt(end),
+            "customer_ids": [(0, 0, {"customer_id": data[c]}) for c in customers],
+            "product_ids": [(0, 0, {"product_id": data[p], "price": 1}) for p in products]}
+
+
+def _create_condition(data, *args, **kwargs):
+    return call_kw(data["session"], CONDITION, "create", args=[_condition_vals(data, *args, **kwargs)])
+
+
+def _edit(page, condition):
+    page.goto(f"{BASE_URL}/web#id={condition}&model={CONDITION}&view_type=form", timeout=TIMEOUT)
+    page.locator("button[name='action_edit']:visible").first.click()
+    page.wait_for_selector("div[name='product_ids'] .o_list_add_buttons button", timeout=TIMEOUT)
+
+
+def _choices(page, grid, field):
+    """Names offered by the dropdown of a new grid row (the row is dropped again)."""
+    page.locator(f"div[name='{grid}'] .o_list_add_buttons button").click()
+    box = page.locator(f"div[name='{grid}'] .o_selected_row div[name='{field}'] input")
+    box.fill(PREFIX)
+    page.wait_for_timeout(2000)
+    items = page.locator(".o-autocomplete--dropdown-item").all_inner_texts()
+    box.press("Escape")
+    box.press("Escape")
+    page.wait_for_timeout(500)
+    return {m.group(1) for m in (re.match(rf"{PREFIX} (\w+) ", i.strip()) for i in items) if m}
+
+
+PRODUCTS = {"Listed", "Tiered", "Open", "Expired", "Future", "Foreign", "Unlisted"}
+
+
+def test_grid_hides_products_taken_in_the_same_period(logged_in_page, data):
+    page = logged_in_page
+    _edit(page, _create_condition(data, "draft", ["Buyer"]))
+    # Expired is taken in another period, Foreign by another customer
+    assert _choices(page, "product_ids", "product_id") == {"Expired", "Foreign", "Unlisted"}
+    assert page.locator(".text-muted:visible", has_text="are not shown").count() == 1
+
+
+def test_grid_offers_everything_without_customer(logged_in_page, data):
+    page = logged_in_page
+    _edit(page, _create_condition(data, "draft"))
+    assert _choices(page, "product_ids", "product_id") == PRODUCTS
+    assert page.locator(".text-muted:visible", has_text="are not shown").count() == 0
+
+
+def test_grid_hides_customers_taken_in_the_same_period(logged_in_page, data):
+    page = logged_in_page
+    _edit(page, _create_condition(data, "draft", products=["Listed"]))
+    page.locator(".o_notebook_headers a", has_text="Customer").click()
+    assert _choices(page, "customer_ids", "customer_id") == {"Other", "Nobody"}
+
+
+def test_choices_follow_customer_and_dates_before_saving(logged_in_page, data):
+    page = logged_in_page
+    _edit(page, _create_condition(data, "draft", start=5, end=8))
+    page.locator(".o_notebook_headers a", has_text="Customer").click()
+    page.locator("div[name='customer_ids'] .o_list_add_buttons button").click()
+    page.locator("div[name='customer_ids'] .o_selected_row input").fill(f"{PREFIX} Buyer")
+    page.locator(".o-autocomplete--dropdown-item", has_text=f"{PREFIX} Buyer").first.click()
+    page.wait_for_timeout(1500)
+    page.locator(".o_notebook_headers a", has_text="Product").click()
+    assert _choices(page, "product_ids", "product_id") == {"Expired", "Future", "Foreign", "Unlisted"}
+    end = page.locator("div[name='date_start'] input").nth(1)
+    end.fill((datetime.now() + timedelta(days=15)).strftime("%m/%d/%Y %H:%M:%S"))
+    end.press("Enter")
+    end.press("Tab")
+    page.wait_for_timeout(2000)
+    assert _choices(page, "product_ids", "product_id") == {"Expired", "Foreign", "Unlisted"}
+
+
+def test_conflicts_are_refused_on_save(data):
+    def refused(call):
+        with pytest.raises(Exception, match="already have a price"):
+            call()
+    write = lambda cid, vals: call_kw(data["session"], CONDITION, "write", args=[[cid], vals])
+    refused(lambda: _create_condition(data, "dup", ["Buyer", "Nobody"], ["Listed"]))
+    refused(lambda: _create_condition(data, "dup", ["Buyer"], ["Listed"], start=False, end=False))
+    # same product for another customer, or same customer in another period
+    other = _create_condition(data, "other", ["Nobody"], ["Listed"])
+    later = _create_condition(data, "later", ["Buyer"], ["Listed"], start=40, end=50)
+    refused(lambda: write(other, {"customer_ids": [(0, 0, {"customer_id": data["Buyer"]})]}))
+    refused(lambda: write(later, {"date_start": _dt(20)}))
+    refused(lambda: write(later, {"product_ids": [(0, 0, {"product_id": data["Open"]})]}))
+    refused(lambda: call_kw(data["session"], CUSTOMER, "write",
+                            args=[[data["Buyer"]], {"price_condition_ids": [(4, other)]}]))
+    # swapping within one save only looks at the result
+    write(other, {"product_ids": [(0, 0, {"product_id": data["Foreign"]})]})
+    write(other, {"customer_ids": [(5,), (0, 0, {"customer_id": data["Buyer"]})],
+                  "product_ids": [(5,), (0, 0, {"product_id": data["Unlisted"]})]})
+
+
+def test_existing_conflicts_can_be_fixed_step_by_step(data):
+    session = data["session"]
+    cid = _create_condition(data, "legacy", ["Buyer"])
+    for product in ("Listed", "Tiered"):  # bypass the check, like data from before it existed
+        call_kw(session, "sales.price_condition_product", "create",
+                args=[{"price_id": cid, "product_id": data[product]}])
+    rows = call_kw(session, CONDITION, "read", args=[[cid], ["product_ids"]])[0]["product_ids"]
+    call_kw(session, CONDITION, "write", args=[[cid], {"product_ids": [(1, rows[0], {"discount": 5})]}])
+    call_kw(session, CONDITION, "write", args=[[cid], {"product_ids": [(2, rows[0])]}])
+    with pytest.raises(Exception, match="already have a price"):
+        call_kw(session, CONDITION, "write", args=[[cid], {"product_ids": [(0, 0, {"product_id": data["Open"]})]}])
