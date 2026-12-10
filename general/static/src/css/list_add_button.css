@@ -1,0 +1,5 @@
+/* Line the Add button up with the first column: grids inside a notebook tab
+   stretch to the sheet's edges and only their cells are padded. */
+.o_list_add_buttons {
+    padding: 8px var(--ListRenderer-table-padding-x, 0) 0;
+}

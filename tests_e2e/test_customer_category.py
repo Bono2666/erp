@@ -45,11 +45,11 @@ def _open(page, session, name, edit=False):
     page.wait_for_selector(".o_form_view div[name='sub_category_ids']", timeout=TIMEOUT)
     if edit:
         page.locator("button[name='action_edit']").click()
-        page.wait_for_selector(".o_form_view div[name='sub_category_ids'] .o_field_x2many_list_row_add a", timeout=TIMEOUT)
+        page.wait_for_selector(".o_form_view div[name='sub_category_ids'] .o_list_add_buttons button", timeout=TIMEOUT)
 
 
 def _add_row(page, text):
-    page.locator(".o_form_view div[name='sub_category_ids'] .o_field_x2many_list_row_add a").click()
+    page.locator(".o_form_view div[name='sub_category_ids'] .o_list_add_buttons button").click()
     page.locator(".o_form_view div[name='sub_category_ids'] .o_selected_row div[name='sub_category_name'] input").fill(text)
 
 
@@ -89,7 +89,7 @@ def test_sub_categories_read_only_until_edit(logged_in_page, session):
     _, name = _create(session, ["Sub A"])
     _open(logged_in_page, session, name)
     assert _rows(logged_in_page).count() == 1
-    assert logged_in_page.locator(".o_field_x2many_list_row_add a").count() == 0
+    assert logged_in_page.locator(".o_list_add_buttons button").count() == 0
     assert logged_in_page.locator(".o_list_record_remove button").count() == 0
 
 

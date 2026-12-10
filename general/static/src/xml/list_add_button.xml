@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="general.ListAddButton" t-inherit="web.ListRenderer" t-inherit-mode="extension">
+        <xpath expr="//table" position="before">
+            <div t-if="displayRowCreates" class="o_list_add_buttons d-flex gap-1 mb-2">
+                <t t-foreach="creates" t-as="create" t-key="create_index">
+                    <button
+                        t-if="create.type === 'create'"
+                        type="button"
+                        class="btn btn-secondary"
+                        t-att-tabindex="editedRecord ? '-1' : '0'"
+                        t-on-click.stop.prevent="() => this.add({ context: create.context })"
+                    >
+                        <i class="fa fa-plus me-1"/><t t-esc="create.string"/>
+                    </button>
+                    <ViewButton
+                        t-if="create.type === 'button'"
+                        className="create.className"
+                        clickParams="create.clickParams"
+                        icon="create.icon"
+                        record="props.list"
+                        string="create.string"
+                        title="create.title"
+                        tabindex="editedRecord ? '-1' : '0'"
+                    />
+                </t>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- The link row stays in the template (other modules extend it) but is never shown -->
+    <t t-name="general.ListHideAddRow" t-inherit="web.ListRenderer.Rows" t-inherit-mode="extension">
+        <xpath expr="//td[hasclass('o_field_x2many_list_row_add')]/.." position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+    </t>
+</templates>

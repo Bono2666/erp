@@ -39,9 +39,12 @@ General Master Table
     'assets': {
         'web.assets_backend': [
             'general/static/src/css/splash_screen.css',
+            'general/static/src/css/list_add_button.css',
             'general/static/src/js/splash_screen.js',
             'general/static/src/js/cancel_button.js',
+            'general/static/src/js/list_add_button.js',
             'general/static/src/xml/splash_screen.xml',
+            'general/static/src/xml/list_add_button.xml',
         ],
     },
 
